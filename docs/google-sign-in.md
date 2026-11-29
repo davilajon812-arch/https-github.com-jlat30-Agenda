@@ -97,4 +97,5 @@ flutter build appbundle --flavor prod -t lib/main_prod.dart `
 | `Google Sign-In: clientConfigurationError` en el log | Falta el cliente Android correcto o la pantalla de consentimiento no está publicada |
 | Supabase responde 400 al validar el token | En Supabase se puso el Client ID de Android en vez del **Web** |
 | “Solo los testers pueden acceder” | Pantalla de consentimiento en *Testing* y la cuenta no está en la lista |
+| Vuelve al login sin mensaje y el log dice `[16] Account reauth failed` | Las credenciales de esa cuenta caducaron en el teléfono. No es la app: Ajustes → Cuentas → Google → esa cuenta → volver a iniciar sesión (o quitarla y añadirla de nuevo). El código la trata como cancelación para no mostrar un error alarmante |
 | Tras cerrar sesión vuelve a entrar solo | Es esperado: se cierra la sesión de Google en `signOut()`; si persiste, reinstala el APK |

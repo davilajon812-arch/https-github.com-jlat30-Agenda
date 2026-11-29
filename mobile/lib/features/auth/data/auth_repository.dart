@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -55,6 +56,10 @@ class AuthRepository {
     try {
       account = await googleSignIn.authenticate();
     } on GoogleSignInException catch (error) {
+      // El código y la descripción distinguen "el usuario cerró el selector"
+      // de "el cliente OAuth no autoriza este paquete/firma", que Credential
+      // Manager también entrega como cancelación.
+      debugPrint('Google Sign-In: ${error.code} — ${error.description}');
       if (error.code == GoogleSignInExceptionCode.canceled) return false;
       rethrow;
     }
