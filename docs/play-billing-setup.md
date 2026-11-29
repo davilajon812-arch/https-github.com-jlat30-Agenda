@@ -37,6 +37,20 @@ de prueba.
    - **Periodo de espera de cuenta** (*account hold*): 7 días.
 4. Activa el producto (**Activar**).
 
+> **El periodo de facturación no se puede cambiar después.** Si el plan base
+> queda semanal (`P1W`) hay que crear otro plan base mensual (`P1M`) y dejar el
+> anterior **inactivo**: la hoja de pago de Play muestra el periodo del plan que
+> realmente se está comprando, así que un plan semanal se cobra cada semana.
+>
+> Tras cualquier cambio de producto, Play puede tardar en reflejarlo en las
+> consultas de facturación del dispositivo. Si la app sigue mostrando datos
+> viejos (por ejemplo, un precio de otro plan), borra los datos de Play Store:
+> `adb shell pm clear com.android.vending`, y vuelve a abrir la app.
+>
+> Los **beneficios** de la suscripción son texto visible para el usuario en la
+> hoja de pago; deben describir el plan ("Citas y empleados ilimitados"), no
+> datos personales.
+
 > El catálogo tiene solo dos planes: **Gratis** (no comprable, con anuncios) y
 > **Pro** (USD 5/mes, sin anuncios).
 > Si cambias el ID, actualiza la fila de `public.plans`
@@ -232,8 +246,13 @@ Verificar la firma del paquete:
 
 ## 5. Probar con cuentas de prueba
 
-1. Play Console → **Configuración → Pruebas de licencia**: agrega los correos de
-   Gmail que probarán. Estas cuentas pagan 0 y no se les cobra.
+1. Play Console → **Administra la cuenta → Configuración de las apps de Play →
+   Configuración de la monetización → Licencia para testing**: agrega los correos
+   de Gmail que probarán. Estas cuentas pagan 0 y no se les cobra. La cuenta de
+   publicación siempre es tester con licencia.
+   - Comprobación real: en la hoja de pago el método debe ser de **prueba**. Si
+     aparece la tarjeta real y el banco la rechaza, las licencias no se
+     aplicaron a esa cuenta.
 2. Sube el AAB a **Pruebas internas** e invita a los testers (hasta 100).
 3. Instala desde el enlace de pruebas internas (no por APK suelto: Play Billing
    exige la app instalada por Play).

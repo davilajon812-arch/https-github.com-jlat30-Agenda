@@ -70,7 +70,11 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
           }
         case PurchaseStatus.error:
           if (!mounted) return;
-          setState(() => _purchaseError = purchase.error?.message);
+          final failure = purchase.error;
+          if (failure != null) {
+            debugPrint('Play Billing: ${failure.code} — ${failure.message}');
+          }
+          setState(() => _purchaseError = l10n.billingPurchaseError);
         case PurchaseStatus.pending:
           // Pago diferido (efectivo, transferencia): Google aún no confirma.
           ref.read(purchaseControllerProvider.notifier).markPaymentPending();
