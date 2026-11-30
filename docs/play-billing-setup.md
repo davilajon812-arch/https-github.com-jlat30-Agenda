@@ -283,7 +283,7 @@ No uses `fake` en producción: cualquiera podría activar un plan.
 
 | Síntoma | Causa probable |
 | ------- | -------------- |
-| `La compra no existe en Google Play` (404) | El `purchase_token` es de otro package, o producto/plan base mal configurado. |
+| `La compra no existe en Google Play` (404) | Casi siempre el servidor tiene `GOOGLE_PLAY_PACKAGE_NAME` con **otro paquete** (típico después de renombrar la app). Compruébalo en los logs: ahora se registra el paquete consultado. Con un paquete inexistente Play responde `404 No application was found`; con el paquete correcto y token inválido responde `400 Invalid Value`. |
 | `La suscripción no está vigente` (409) | La compra quedó `PENDING` (pago diferido) o expiró. |
 | Error 401/403 al verificar | La cuenta de servicio no tiene permisos en Play Console o aún no propagó. |
 | La compra se reembolsa sola a los 3 días | La app no llamó a `completePurchase` (o el backend no pudo verificar). |
