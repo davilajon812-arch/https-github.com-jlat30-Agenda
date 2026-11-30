@@ -194,7 +194,7 @@ class HttpGooglePlayClient:
         )
         response = self._http.get(url, headers=self._headers())
         if response.status_code == 404:
-            raise PlayError("La compra no existe en Google Play", status_code=404)
+            raise PlayError(f"La compra no existe en Google Play [{self._package}]", status_code=404)
         if response.status_code != 200:
             logger.warning("Play respondió %s: %s", response.status_code, response.text[:200])
             raise PlayError("Google Play rechazó la consulta")
