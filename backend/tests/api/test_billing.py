@@ -235,6 +235,91 @@ def test_rtdn_de_reembolso_degrada_el_plan(
     assert body["plan"]["id"] == "free"
 
 
+def test_rtdn_de_prueba_se_acepta(
+    client: TestClient, play_client: FakeGooglePlayClient
+) -> None:
+    """El botón "Enviar notificación de prueba" de Play Console."""
+    response = _rtdn(client, {"testNotification": {"version": "1.0"}})
+
+    assert response.status_code == 200
+    assert response.json()["result"] == "test"
+
+
+def test_rtdn_de_reembolso_total_corta_el_acceso(
+    client: TestClient,
+    owner_headers: dict[str, str],
+    business_url: str,
+    play_client: FakeGooglePlayClient,
+) -> None:
+    """Un contracargo revoca el acceso aunque Play aún diga activo."""
+    play_client.add_token("tok-void", PRO)
+    _verify(client, owner_headers, "tok-void")
+
+    response = _rtdn(
+        client,
+        {
+            "voidedPurchaseNotification": {
+                "purchaseToken": "tok-void",
+                "orderId": "GPA.1234",
+                "productType": 1,
+                "refundType": 0,
+            }
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["result"] == "applied"
+
+    body = client.get(f"{business_url}/entitlements", headers=owner_headers).json()
+    assert body["plan"]["id"] == "free"
+
+
+def test_rtdn_de_reembolso_parcial_conserva_el_acceso(
+    client: TestClient,
+    owner_headers: dict[str, str],
+    business_url: str,
+    play_client: FakeGooglePlayClient,
+) -> None:
+    play_client.add_token("tok-parcial", PRO)
+    _verify(client, owner_headers, "tok-parcial")
+
+    response = _rtdn(
+        client,
+        {
+            "voidedPurchaseNotification": {
+                "purchaseToken": "tok-parcial",
+                "productType": 1,
+                "refundType": 1,
+            }
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["result"] == "logged"
+
+    body = client.get(f"{business_url}/entitlements", headers=owner_headers).json()
+    assert body["plan"]["id"] == "pro"
+
+
+def test_rtdn_de_producto_unico_se_ignora_sin_romper(
+    client: TestClient, play_client: FakeGooglePlayClient
+) -> None:
+    response = _rtdn(
+        client,
+        {
+            "oneTimeProductNotification": {
+                "version": "1.0",
+                "notificationType": 1,
+                "sku": "pack-extra",
+                "purchaseToken": "tok-unico",
+            }
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["result"] == "ignored"
+
+
 def test_rtdn_con_token_desconocido_se_registra_sin_romper(
     client: TestClient, play_client: FakeGooglePlayClient
 ) -> None:

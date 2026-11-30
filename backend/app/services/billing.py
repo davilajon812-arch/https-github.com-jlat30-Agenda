@@ -258,6 +258,105 @@ def verify_purchase(
     )
 
 
+def _subscription_row(conn: Connection[Any], purchase_token: str) -> Any:
+    return conn.execute(
+        """
+        select id, business_id, plan, product_id, current_period_end, auto_renewing
+        from public.subscriptions
+        where purchase_token = %s
+        limit 1
+        """,
+        (purchase_token,),
+    ).fetchone()
+
+
+def _handle_voided_purchase(
+    conn: Connection[Any],
+    client: GooglePlayClient | None,
+    notification: dict[str, Any],
+    voided: dict[str, Any],
+) -> str:
+    """Revoca el acceso tras un reembolso o contracargo.
+
+    Un reembolso parcial (`refundType` 1) no corta el periodo ya pagado; el
+    resto de casos sí, porque el dinero se devolvió por completo.
+    """
+    purchase_token = voided.get("purchaseToken")
+    product_id = voided.get("sku") or voided.get("subscriptionId")
+    refund_type = voided.get("refundType")
+
+    if not purchase_token:
+        log_event(conn, event_type="rtdn_voided_invalid", payload=notification)
+        return "ignored"
+
+    row = _subscription_row(conn, purchase_token)
+    if row is None:
+        log_event(
+            conn,
+            event_type="rtdn_voided",
+            product_id=product_id,
+            purchase_token=purchase_token,
+            payload={"reason": "token desconocido", "notification": notification},
+        )
+        return "unknown_token"
+
+    if refund_type is not None and int(refund_type) != 0:
+        log_event(
+            conn,
+            event_type="rtdn_voided_partial",
+            business_id=row["business_id"],
+            product_id=product_id,
+            purchase_token=purchase_token,
+            payload=notification,
+        )
+        return "logged"
+
+    purchase = None
+    if client is not None:
+        try:
+            purchase = client.get_subscription(
+                product_id or row["product_id"] or "", purchase_token
+            )
+        except PlayError as exc:
+            logger.warning("RTDN voided sin verificación en línea: %s", exc)
+
+    # El reembolso es la señal autoritativa: se corta el acceso aunque Play
+    # todavía reporte la suscripción como activa.
+    revoked = PlaySubscription(
+        product_id=product_id or row["product_id"] or "",
+        status="expired",
+        expires_at=now_utc(),
+        auto_renewing=False,
+        acknowledged=purchase.acknowledged if purchase else True,
+        order_id=purchase.order_id if purchase else None,
+        obfuscated_account_id=purchase.obfuscated_account_id if purchase else None,
+        raw_state=purchase.raw_state if purchase else "",
+        raw={"voided": voided, "observed": purchase.raw if purchase else None},
+    )
+    plan_id = plans_service.plan_for_product(conn, revoked.product_id)
+    apply_purchase(
+        conn,
+        business_id=row["business_id"],
+        plan_id=plan_id.id if plan_id else row["plan"],
+        purchase=revoked,
+        purchase_token=purchase_token,
+        event_type="rtdn_voided",
+    )
+    log_event(
+        conn,
+        event_type="rtdn_voided",
+        business_id=row["business_id"],
+        product_id=product_id,
+        purchase_token=purchase_token,
+        payload={
+            "notification": notification,
+            "applied": True,
+            "observed_status": purchase.status if purchase else None,
+        },
+    )
+    return "applied"
+
+
 def handle_rtdn(
     conn: Connection[Any],
     client: GooglePlayClient | None,
@@ -267,6 +366,27 @@ def handle_rtdn(
 
     Devuelve una etiqueta con el resultado para registrarla en la respuesta.
     """
+    if "testNotification" in notification:
+        # Botón "Enviar notificación de prueba" de Play Console.
+        log_event(conn, event_type="rtdn_test", payload=notification)
+        return "test"
+
+    voided = notification.get("voidedPurchaseNotification")
+    if isinstance(voided, dict) and voided:
+        return _handle_voided_purchase(conn, client, notification, voided)
+
+    one_time = notification.get("oneTimeProductNotification")
+    if isinstance(one_time, dict) and one_time:
+        # Citurno solo vende suscripciones: se audita y se descarta.
+        log_event(
+            conn,
+            event_type="rtdn_one_time_ignored",
+            product_id=one_time.get("sku"),
+            purchase_token=one_time.get("purchaseToken"),
+            payload=notification,
+        )
+        return "ignored"
+
     subscription = notification.get("subscriptionNotification") or {}
     notification_type = int(subscription.get("notificationType") or 0)
     purchase_token = subscription.get("purchaseToken")
@@ -277,15 +397,7 @@ def handle_rtdn(
         log_event(conn, event_type="rtdn_invalid", payload=notification)
         return "ignored"
 
-    row = conn.execute(
-        """
-        select id, business_id, plan, product_id, current_period_end, auto_renewing
-        from public.subscriptions
-        where purchase_token = %s
-        limit 1
-        """,
-        (purchase_token,),
-    ).fetchone()
+    row = _subscription_row(conn, purchase_token)
 
     if row is None:
         # Compra de un negocio que aún no verificó: se registra para auditoría.

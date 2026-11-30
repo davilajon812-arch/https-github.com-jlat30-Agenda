@@ -160,13 +160,30 @@ Con anuncios, la ficha cambia:
 5. En Play Console → **Monetizar con Play → Configuración de monetización** →
    **Notificaciones de suscripciones** → pega el nombre completo del tema:
    ```
-   projects/<proyecto>/topics/play-subscriptions
+   projects/medicontrolpro-512016/topics/play-subscriptions
    ```
+
+   > El nombre del proyecto es el de la service account (`project_id` en
+   > `google-play-sa.json`). Debe ser **exactamente** el mismo proyecto donde
+   > creaste el tema, o Play guardará el valor pero no publicará nada.
 
 6. Verifica que lleguen: compra con una cuenta de licencia y revisa la tabla
    `billing_events` en Supabase (debe aparecer `rtdn_SUBSCRIPTION_PURCHASED` o
    `rtdn_SUBSCRIPTION_RENEWED`). También puedes publicar un mensaje de prueba
-   desde la consola de Pub/Sub.
+   desde la consola de Pub/Sub o usar el botón **Enviar notificación de prueba**
+   de Play Console (se audita como `rtdn_test`).
+
+   Comprobación rápida de que el endpoint desplegado está vivo y protegido:
+
+   ```powershell
+   curl.exe -s -o NUL -w "%{http_code}`n" -X POST `
+     -H "Content-Type: application/json" --data-binary '{\"message\":{\"data\":\"e30=\"}}' `
+     "https://agendapro-api-469f.onrender.com/api/v1/billing/rtdn"
+   ```
+
+   Debe responder **401** (token ausente o distinto). Si responde **400**, el
+   endpoint está sin secreto configurado y aceptaría cualquier POST: define
+   `GOOGLE_PUBSUB_RTDN_TOKEN` en Render.
 
 ### Probar el endpoint a mano
 
@@ -190,6 +207,15 @@ el token no coincide.
 | 10 | pausada | `paused` hasta el fin del periodo |
 | 12, 13 | revocada / vencida | degrada a Gratis de inmediato |
 | 20 | compra pendiente cancelada | `canceled` |
+
+Además del bloque `subscriptionNotification`, el endpoint entiende los otros
+mensajes que envía Pub/Sub:
+
+| Mensaje | Efecto |
+| ------- | ------ |
+| `testNotification` | se audita como `rtdn_test`; sirve para validar el cableado desde Play Console |
+| `voidedPurchaseNotification` | reembolso o contracargo: **corta el acceso de inmediato** (evento `rtdn_voided`), aunque Play todavía reporte la suscripción como activa. Un reembolso parcial (`refundType` 1) solo se audita (`rtdn_voided_partial`) porque el periodo sigue pagado |
+| `oneTimeProductNotification` | se audita y se descarta (`rtdn_one_time_ignored`): Citurno solo vende suscripciones |
 
 En cada notificación el backend **reconsulta la API de Play** para confirmar el
 estado real; el tipo de notificación solo se usa como respaldo si Play no responde.
