@@ -70,3 +70,16 @@ def test_sirve_el_archivo_de_verificacion_de_search_console(
 
 def test_no_sirve_archivos_html_arbitrarios(client: TestClient) -> None:
     assert client.get("/privado.html").status_code == 404
+
+
+def test_la_portada_incluye_la_etiqueta_de_search_console(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Método alternativo cuando el archivo HTML no basta."""
+    from app.api.routes import legal
+
+    monkeypatch.setattr(legal, "_SITE_VERIFICATION_TOKEN", "tok-de-prueba")
+
+    body = client.get("/").text
+
+    assert '<meta name="google-site-verification" content="tok-de-prueba">' in body

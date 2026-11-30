@@ -12,12 +12,16 @@ import re
 from string import Template
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse
 
 router = APIRouter(tags=["legal"])
 
 # Archivo de verificación de Search Console: `google` + token alfanumérico.
 _SITE_VERIFICATION = re.compile(r"^google[0-9a-zA-Z]+$")
+
+# Token del método "Etiqueta HTML" de Search Console. Es público por diseño:
+# Google lo compara con el que genera para la propiedad. Vacío = sin etiqueta.
+_SITE_VERIFICATION_TOKEN = ""
 
 _PAGE = Template(
     """<!DOCTYPE html>
@@ -26,6 +30,7 @@ _PAGE = Template(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title · $entity</title>
+$verification
 <style>
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
@@ -283,12 +288,18 @@ def _render(
     request: Request, title: str, body: str, meta: str | None = None
 ) -> HTMLResponse:
     settings = request.app.state.settings
+    verification = (
+        f'<meta name="google-site-verification" content="{_SITE_VERIFICATION_TOKEN}">'
+        if _SITE_VERIFICATION_TOKEN
+        else ""
+    )
     return HTMLResponse(
         _PAGE.substitute(
             title=title,
             entity=settings.legal_entity_name,
             email=settings.support_email,
             meta=meta if meta is not None else f"Última actualización: {_UPDATED}",
+            verification=verification,
             body=Template(body).substitute(
                 entity=settings.legal_entity_name,
                 email=settings.support_email,
@@ -310,20 +321,21 @@ def home(request: Request) -> HTMLResponse:
 
 @router.get(
     "/{name}.html",
-    response_class=PlainTextResponse,
+    response_class=HTMLResponse,
     include_in_schema=False,
 )
-def site_verification(name: str) -> PlainTextResponse:
+def site_verification(name: str) -> HTMLResponse:
     """Comprobante de propiedad para Google Search Console.
 
     Google Cloud exige demostrar que controlas el dominio de la página
     principal antes de verificar la marca OAuth. El backend no tiene carpeta
     de estáticos, así que devuelve el contenido exacto que espera Google para
     cualquier nombre `googleXXXX.html`, sin necesidad de desplegar un archivo.
+    Se sirve como `text/html` porque Google lo trata como un archivo HTML.
     """
     if not _SITE_VERIFICATION.match(name):
         raise HTTPException(status_code=404, detail="Not Found")
-    return PlainTextResponse(f"google-site-verification: {name}.html")
+    return HTMLResponse(f"google-site-verification: {name}.html")
 
 
 @router.get("/privacidad", response_class=HTMLResponse, summary="Política de privacidad")
