@@ -317,6 +317,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonClose => 'Close';
 
   @override
+  String get commonCall => 'Call';
+
+  @override
   String get commonAdd => 'Add';
 
   @override
@@ -636,6 +639,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingUpgrade => 'Upgrade';
+
+  @override
+  String get billingRecommended => 'Recommended';
 
   @override
   String get billingCurrent => 'Current plan';

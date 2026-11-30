@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../business/presentation/providers/business_providers.dart';
@@ -65,6 +66,7 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
             onPrevious: () => _shift(_mode == AgendaMode.day ? -1 : -7),
             onNext: () => _shift(_mode == AgendaMode.day ? 1 : 7),
             onToday: () => setState(() => _anchor = DateTime.now()),
+            onDaySelected: (day) => setState(() => _anchor = day),
           ),
           Expanded(
             child: RefreshIndicator(
@@ -105,6 +107,7 @@ class _AgendaHeader extends StatelessWidget {
     required this.onPrevious,
     required this.onNext,
     required this.onToday,
+    required this.onDaySelected,
   });
 
   final AgendaMode mode;
@@ -113,6 +116,7 @@ class _AgendaHeader extends StatelessWidget {
   final VoidCallback onPrevious;
   final VoidCallback onNext;
   final VoidCallback onToday;
+  final ValueChanged<DateTime> onDaySelected;
 
   @override
   Widget build(BuildContext context) {
@@ -128,36 +132,150 @@ class _AgendaHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
       child: Column(
         children: [
-          SegmentedButton<AgendaMode>(
-            segments: [
-              ButtonSegment(value: AgendaMode.day, label: Text(l10n.agendaDay)),
-              ButtonSegment(
-                value: AgendaMode.week,
-                label: Text(l10n.agendaWeek),
-              ),
-            ],
-            selected: {mode},
-            onSelectionChanged: (value) => onModeChanged(value.first),
-            showSelectedIcon: false,
-          ),
           Row(
             children: [
-              IconButton(
-                onPressed: onPrevious,
-                icon: const Icon(Icons.chevron_left),
-              ),
               Expanded(
-                child: Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium,
+                child: SegmentedButton<AgendaMode>(
+                  segments: [
+                    ButtonSegment(
+                      value: AgendaMode.day,
+                      label: Text(l10n.agendaDay),
+                    ),
+                    ButtonSegment(
+                      value: AgendaMode.week,
+                      label: Text(l10n.agendaWeek),
+                    ),
+                  ],
+                  selected: {mode},
+                  onSelectionChanged: (value) => onModeChanged(value.first),
+                  showSelectedIcon: false,
                 ),
               ),
-              IconButton(onPressed: onNext, icon: const Icon(Icons.chevron_right)),
+              const SizedBox(width: 4),
               TextButton(onPressed: onToday, child: Text(l10n.agendaToday)),
             ],
           ),
+          const SizedBox(height: 8),
+          if (mode == AgendaMode.day)
+            _DayCarousel(anchor: anchor, onSelected: onDaySelected)
+          else
+            Row(
+              children: [
+                IconButton(
+                  onPressed: onPrevious,
+                  icon: const Icon(Icons.chevron_left),
+                ),
+                Expanded(
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
+                IconButton(
+                  onPressed: onNext,
+                  icon: const Icon(Icons.chevron_right),
+                ),
+              ],
+            ),
         ],
+      ),
+    );
+  }
+}
+
+/// Carrusel horizontal de días; el día activo va en azul sólido.
+class _DayCarousel extends StatelessWidget {
+  const _DayCarousel({required this.anchor, required this.onSelected});
+
+  final DateTime anchor;
+  final ValueChanged<DateTime> onSelected;
+
+  bool _isSameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  @override
+  Widget build(BuildContext context) {
+    final start = DateTime(anchor.year, anchor.month, anchor.day);
+
+    return SizedBox(
+      height: 74,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: 15,
+        separatorBuilder: (context, index) => const SizedBox(width: 8),
+        itemBuilder: (context, index) {
+          final day = DateTime(start.year, start.month, start.day + index - 4);
+          return _DayChip(
+            day: day,
+            selected: _isSameDay(day, start),
+            onTap: () => onSelected(day),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _DayChip extends StatelessWidget {
+  const _DayChip({
+    required this.day,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final DateTime day;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final weekday = DateFormat('E', locale).format(day).replaceAll('.', '');
+
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          width: 62,
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          decoration: BoxDecoration(
+            color: selected ? scheme.primary : scheme.surface,
+            borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+            border: Border.all(
+              color: selected ? scheme.primary : scheme.outline,
+            ),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                weekday.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.clip,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: selected ? scheme.onPrimary : scheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                '${day.day}',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: selected ? scheme.onPrimary : scheme.onSurface,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -6,6 +6,9 @@ import '../../domain/appointment.dart';
 import 'status_chip.dart';
 
 /// Fila de una cita en la agenda del día o de la semana.
+///
+/// El borde izquierdo de 4 px resume el estado de un vistazo: azul si está
+/// confirmada, verde si está completada, gris en el resto de casos.
 class AppointmentTile extends StatelessWidget {
   const AppointmentTile({
     super.key,
@@ -19,6 +22,7 @@ class AppointmentTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final time = DateFormat.Hm(locale).format(appointment.startsAt);
 
@@ -26,9 +30,13 @@ class AppointmentTile extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border(
+              left: BorderSide(color: appointment.status.color(scheme), width: 4),
+            ),
+          ),
+          padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -44,7 +52,7 @@ class AppointmentTile extends StatelessWidget {
                   Text(
                     '${appointment.duration.inMinutes} min',
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+                      color: scheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -55,19 +63,23 @@ class AppointmentTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      appointment.clientName ?? AppLocalizations.of(context).appointmentClient,
-                      style: theme.textTheme.titleSmall,
+                      appointment.clientName ??
+                          AppLocalizations.of(context).appointmentClient,
+                      style: theme.textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w600),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 2),
                     Text(
                       [
-                        if (appointment.serviceName != null) appointment.serviceName!,
-                        if (appointment.staffName != null) appointment.staffName!,
+                        if (appointment.serviceName != null)
+                          appointment.serviceName!,
+                        if (appointment.staffName != null)
+                          appointment.staffName!,
                       ].join(' · '),
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                        color: scheme.onSurfaceVariant,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

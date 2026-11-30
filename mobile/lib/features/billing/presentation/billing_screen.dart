@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/providers/app_providers.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../business/presentation/providers/business_providers.dart';
@@ -334,6 +335,7 @@ class _UsageRow extends StatelessWidget {
             const SizedBox(height: 4),
             LinearProgressIndicator(
               value: progress,
+              color: AppTheme.primary,
               backgroundColor: theme.colorScheme.surfaceContainerHighest,
             ),
           ],
@@ -358,9 +360,15 @@ class _PlanCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final productId = plan.playProductId;
     final product =
         productId == null ? null : ref.watch(playProductProvider(productId));
+
+    // El plan Pro es el destacado: borde, precio y checks en verde. El resto
+    // usa el azul de marca.
+    final isPro = plan.id == 'pro';
+    final accent = isPro ? AppTheme.success : scheme.primary;
 
     final precio = plan.isPurchasable
         ? (product?.value?.price ?? l10n.billingPriceUnavailable)
@@ -370,76 +378,118 @@ class _PlanCard extends ConsumerWidget {
         ? l10n.billingUnlimited
         : l10n.billingMonthlyLimit(limit.toString());
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: isCurrent
-            ? BorderSide(color: theme.colorScheme.primary, width: 2)
-            : BorderSide.none,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Card(
+          margin: const EdgeInsets.only(bottom: 12, top: 8),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppTheme.radius),
+            side: BorderSide(
+              color: isPro
+                  ? AppTheme.success
+                  : (isCurrent ? scheme.primary : scheme.outline),
+              width: isPro ? 2 : 1,
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text(plan.name, style: theme.textTheme.titleLarge),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(plan.name, style: theme.textTheme.titleLarge),
+                    ),
+                    Text(
+                      precio,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: accent,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  precio,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.primary,
+                const SizedBox(height: 8),
+                _FeatureLine(
+                  enabled: plan.maxStaff == null || plan.maxStaff! > 1,
+                  color: accent,
+                  text: plan.maxStaff == null
+                      ? '${l10n.staffTitle}: ${l10n.billingUnlimited}'
+                      : '${l10n.staffTitle}: ${plan.maxStaff}',
+                ),
+                _FeatureLine(
+                  enabled: plan.maxAppointmentsPerMonth == null,
+                  color: accent,
+                  text: '${l10n.navAppointments}: '
+                      '${monthly(plan.maxAppointmentsPerMonth)}',
+                ),
+                _FeatureLine(
+                  enabled: plan.maxOnlineBookingsPerMonth == null,
+                  color: accent,
+                  text: '${l10n.billingOnlineBookings}: '
+                      '${monthly(plan.maxOnlineBookingsPerMonth)}',
+                ),
+                _FeatureLine(
+                  enabled: !plan.feature('ads'),
+                  color: accent,
+                  text: l10n.billingFeatureNoAds,
+                ),
+                const SizedBox(height: 12),
+                if (isCurrent)
+                  OutlinedButton(
+                    onPressed: null,
+                    child: Text(l10n.billingCurrent),
+                  )
+                else if (onBuy != null)
+                  FilledButton(
+                    onPressed: onBuy,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppTheme.primary,
+                      foregroundColor: Colors.white,
+                    ),
+                    child: Text(l10n.billingUpgrade),
                   ),
-                ),
               ],
             ),
-            const SizedBox(height: 8),
-            _FeatureLine(
-              enabled: plan.maxStaff == null || plan.maxStaff! > 1,
-              text: plan.maxStaff == null
-                  ? '${l10n.staffTitle}: ${l10n.billingUnlimited}'
-                  : '${l10n.staffTitle}: ${plan.maxStaff}',
-            ),
-            _FeatureLine(
-              enabled: plan.maxAppointmentsPerMonth == null,
-              text: '${l10n.navAppointments}: '
-                  '${monthly(plan.maxAppointmentsPerMonth)}',
-            ),
-            _FeatureLine(
-              enabled: plan.maxOnlineBookingsPerMonth == null,
-              text: '${l10n.billingOnlineBookings}: '
-                  '${monthly(plan.maxOnlineBookingsPerMonth)}',
-            ),
-            _FeatureLine(
-              enabled: !plan.feature('ads'),
-              text: l10n.billingFeatureNoAds,
-            ),
-            const SizedBox(height: 12),
-            if (isCurrent)
-              OutlinedButton(
-                onPressed: null,
-                child: Text(l10n.billingCurrent),
-              )
-            else if (onBuy != null)
-              FilledButton(
-                onPressed: onBuy,
-                child: Text(l10n.billingUpgrade),
-              ),
-          ],
+          ),
         ),
-      ),
+        if (isPro)
+          Positioned(
+            top: 0,
+            right: 16,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppTheme.success,
+                borderRadius: BorderRadius.circular(99),
+              ),
+              child: Text(
+                l10n.billingRecommended,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
 
 class _FeatureLine extends StatelessWidget {
-  const _FeatureLine({required this.enabled, required this.text});
+  const _FeatureLine({
+    required this.enabled,
+    required this.text,
+    required this.color,
+  });
 
   final bool enabled;
   final String text;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -451,9 +501,7 @@ class _FeatureLine extends StatelessWidget {
           Icon(
             enabled ? Icons.check_circle : Icons.remove_circle_outline,
             size: 16,
-            color: enabled
-                ? theme.colorScheme.primary
-                : theme.colorScheme.outline,
+            color: enabled ? color : theme.colorScheme.outline,
           ),
           const SizedBox(width: 8),
           Expanded(

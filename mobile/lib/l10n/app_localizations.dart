@@ -692,6 +692,12 @@ abstract class AppLocalizations {
   /// **'Cerrar'**
   String get commonClose;
 
+  /// No description provided for @commonCall.
+  ///
+  /// In es, this message translates to:
+  /// **'Llamar'**
+  String get commonCall;
+
   /// No description provided for @commonAdd.
   ///
   /// In es, this message translates to:
@@ -1315,6 +1321,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Mejorar plan'**
   String get billingUpgrade;
+
+  /// No description provided for @billingRecommended.
+  ///
+  /// In es, this message translates to:
+  /// **'Recomendado'**
+  String get billingRecommended;
 
   /// No description provided for @billingCurrent.
   ///

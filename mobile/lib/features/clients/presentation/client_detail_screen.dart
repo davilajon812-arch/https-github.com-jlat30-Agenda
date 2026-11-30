@@ -5,6 +5,8 @@ import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/providers/app_providers.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/phone_launcher.dart';
 import '../../../core/utils/whatsapp_launcher.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../l10n/app_localizations.dart';
@@ -39,10 +41,13 @@ class ClientDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: AppTheme.primary,
+        foregroundColor: Colors.white,
         title: Text(client.value?.fullName ?? l10n.appointmentClient),
         actions: [
           if (client.value != null)
             PopupMenuButton<String>(
+              iconColor: Colors.white,
               onSelected: (value) async {
                 final current = client.value!;
                 if (value == 'edit') {
@@ -76,77 +81,111 @@ class ClientDetailScreen extends ConsumerWidget {
           onRetry: () => ref.invalidate(clientProvider(clientId)),
         ),
         data: (data) => ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.only(bottom: 24),
           children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(data.fullName,
-                        style: Theme.of(context).textTheme.titleLarge),
-                    const SizedBox(height: 6),
-                    Text(data.phone),
-                    if (data.notes != null && data.notes!.isNotEmpty) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        data.notes!,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ],
+            _ClientHeader(fullName: data.fullName),
+            const SizedBox(height: 12),
+            Center(
+              child: Text(
+                data.phone,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+              ),
+            ),
+            if (data.notes != null && data.notes!.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Text(
+                  data.notes!,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 12),
-            FilledButton.tonalIcon(
-              onPressed: () async {
-                final l10n = AppLocalizations.of(context);
-                final businessName =
-                    membership.business.name.isEmpty ? l10n.appTitle : membership.business.name;
-                final opened = await openWhatsApp(
-                  phone: data.whatsappNumber,
-                  message: 'Hola ${data.fullName}, te escribimos de $businessName.',
-                );
-                if (!opened && context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.errorGeneric)),
-                  );
-                }
-              },
-              icon: const Icon(Icons.chat_bubble_outline),
-              label: Text(l10n.agendaWhatsapp),
+            ],
+            const SizedBox(height: 18),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _ActionPill(
+                      icon: Icons.call,
+                      label: l10n.commonCall,
+                      background: AppTheme.primary,
+                      onPressed: () async {
+                        final opened = await openPhone(data.phone);
+                        if (!opened && context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l10n.errorGeneric)),
+                          );
+                        }
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _ActionPill(
+                      icon: Icons.chat_bubble_outline,
+                      label: l10n.agendaWhatsapp,
+                      background: AppTheme.success,
+                      onPressed: () async {
+                        final businessName = membership.business.name.isEmpty
+                            ? l10n.appTitle
+                            : membership.business.name;
+                        final opened = await openWhatsApp(
+                          phone: data.whatsappNumber,
+                          message:
+                              'Hola ${data.fullName}, te escribimos de $businessName.',
+                        );
+                        if (!opened && context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l10n.errorGeneric)),
+                          );
+                        }
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 24),
-            Text(
-              l10n.clientHistory,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            const SizedBox(height: 8),
-            visits.when(
-              loading: () => const Padding(
-                padding: EdgeInsets.all(24),
-                child: Center(child: CircularProgressIndicator()),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(
+                l10n.clientHistory,
+                style: Theme.of(context).textTheme.titleSmall,
               ),
-              error: (error, _) => Text(l10n.errorGeneric),
-              data: (items) => items.isEmpty
-                  ? Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Text(
-                        l10n.clientNoVisits,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(height: 4),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: visits.when(
+                loading: () => const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+                error: (error, _) => Text(l10n.errorGeneric),
+                data: (items) => items.isEmpty
+                    ? Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        child: Text(
+                          l10n.clientNoVisits,
+                          style: TextStyle(
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
                         ),
+                      )
+                    : Column(
+                        children: [
+                          for (final visit in items) _VisitTile(visit: visit),
+                        ],
                       ),
-                    )
-                  : Column(
-                      children: [
-                        for (final visit in items) _VisitTile(visit: visit),
-                      ],
-                    ),
+              ),
             ),
           ],
         ),
@@ -194,6 +233,96 @@ class ClientDetailScreen extends ConsumerWidget {
         SnackBar(content: Text(message)),
       );
     }
+  }
+}
+
+/// Cabecera azul con esquinas inferiores redondeadas y avatar superpuesto.
+class _ClientHeader extends StatelessWidget {
+  const _ClientHeader({required this.fullName});
+
+  final String fullName;
+
+  String get _initials {
+    final parts = fullName
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((part) => part.isNotEmpty)
+        .toList();
+    if (parts.isEmpty) return '?';
+    if (parts.length == 1) return parts.first.substring(0, 1).toUpperCase();
+    return (parts.first.substring(0, 1) + parts.last.substring(0, 1))
+        .toUpperCase();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return SizedBox(
+      height: 190,
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.topCenter,
+        children: [
+          Container(
+            height: 140,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: scheme.primary,
+              borderRadius: const BorderRadius.vertical(
+                bottom: Radius.circular(28),
+              ),
+            ),
+          ),
+          Positioned(
+            top: 92,
+            child: CircleAvatar(
+              radius: 46,
+              backgroundColor: scheme.surface,
+              child: Text(
+                _initials,
+                style: TextStyle(
+                  color: scheme.primary,
+                  fontSize: 30,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Botón de acción rápida en forma de píldora.
+class _ActionPill extends StatelessWidget {
+  const _ActionPill({
+    required this.icon,
+    required this.label,
+    required this.background,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color background;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton.icon(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: background,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        minimumSize: const Size.fromHeight(48),
+        shape: const StadiumBorder(),
+      ),
+      icon: Icon(icon, size: 18),
+      label: Text(label),
+    );
   }
 }
 
