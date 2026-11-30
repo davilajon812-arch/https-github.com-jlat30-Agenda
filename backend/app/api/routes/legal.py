@@ -1,8 +1,9 @@
-"""Páginas legales públicas: privacidad, términos y eliminación de cuenta.
+"""Páginas públicas: portada, privacidad, términos y eliminación de cuenta.
 
 Google Play exige una URL pública de política de privacidad y otra de
-eliminación de cuenta; ambas viven aquí para no depender de un servicio extra.
-Se sirven sin autenticación y con HTML mínimo autocontenido.
+eliminación de cuenta, y Google Cloud exige una página principal para la
+pantalla de consentimiento OAuth; todas viven aquí para no depender de un
+servicio extra. Se sirven sin autenticación y con HTML mínimo autocontenido.
 """
 
 from __future__ import annotations
@@ -39,6 +40,16 @@ _PAGE = Template(
   ul { padding-left: 1.25rem; }
   a { color: #0F766E; }
   .meta { font-size: .8rem; color: #6b7280; margin-top: .5rem; }
+  .hero p { font-size: 1.02rem; }
+  .cta { display: inline-block; margin: 1.25rem .5rem 0 0; padding: .7rem 1.2rem;
+         background: #0F766E; color: #fff; text-decoration: none; border-radius: 10px;
+         font-weight: 600; font-size: .95rem; }
+  .cta.secondary { background: transparent; color: #0F766E; border: 1px solid #0F766E; }
+  .grid { display: grid; gap: .75rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  @media (min-width: 40rem) { .grid { grid-template-columns: 1fr 1fr; } }
+  .grid li { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+             padding: .8rem .9rem; font-size: .92rem; }
+  .grid strong { display: block; color: #0F766E; }
   footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e2e8f0;
            font-size: .8rem; color: #6b7280; }
   nav a { margin-right: 1rem; font-size: .85rem; }
@@ -54,7 +65,7 @@ _PAGE = Template(
 <header>
   <div class="brand">$entity</div>
   <h1>$title</h1>
-  <div class="meta">Última actualización: $updated</div>
+  <div class="meta">$meta</div>
 </header>
 $body
 <footer>
@@ -233,19 +244,63 @@ solicitud en un plazo máximo de 30 días.</p>
 """
 
 
-def _render(request: Request, title: str, body: str) -> HTMLResponse:
+_HOME = """
+<div class="hero">
+<p>Citurno es la agenda para negocios de servicios: barberías, peluquerías,
+salones de belleza, consultorios y estudios que trabajan con cita previa.
+Organiza tu día, cobra sin enredos y deja que tus clientes reserven solos.</p>
+</div>
+<ul class="grid">
+  <li><strong>Agenda diaria y semanal</strong>Ve todas las citas por día, con
+      estado confirmado, pendiente o completado de un vistazo.</li>
+  <li><strong>Clientes e historial</strong>Ficha de cada cliente con teléfono,
+      preferencias y las visitas anteriores.</li>
+  <li><strong>Ingresos claros</strong>Total cobrado por día, semana o mes, con
+      ticket promedio y desglose diario.</li>
+  <li><strong>Reservas en línea</strong>Comparte un enlace público y tus clientes
+      reservan sin instalar nada.</li>
+  <li><strong>Equipo y horarios</strong>Empleados con sus propios horarios y
+      bloqueos de disponibilidad.</li>
+  <li><strong>Recordatorios por WhatsApp</strong>Confirma la cita con un toque y
+      reduce las ausencias.</li>
+</ul>
+<p>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.jlaburto.citurno">Descargar en Google Play</a>
+<a class="cta secondary" href="/privacidad">Política de privacidad</a>
+</p>
+<h2>Contacto</h2>
+<p>¿Dudas, sugerencias o problemas con tu cuenta? Escríbenos a
+<a href="mailto:$email">$email</a> y te respondemos en un máximo de dos días
+hábiles.</p>
+"""
+
+
+def _render(
+    request: Request, title: str, body: str, meta: str | None = None
+) -> HTMLResponse:
     settings = request.app.state.settings
     return HTMLResponse(
         _PAGE.substitute(
             title=title,
             entity=settings.legal_entity_name,
             email=settings.support_email,
-            updated=_UPDATED,
+            meta=meta if meta is not None else f"Última actualización: {_UPDATED}",
             body=Template(body).substitute(
                 entity=settings.legal_entity_name,
                 email=settings.support_email,
             ),
         )
+    )
+
+
+@router.get("/", response_class=HTMLResponse, summary="Portada de Citurno")
+def home(request: Request) -> HTMLResponse:
+    """Página principal: la usan Google Play y la pantalla de consentimiento."""
+    return _render(
+        request,
+        "Agenda y citas para tu negocio",
+        _HOME,
+        meta="Gestión de citas y clientes para negocios de servicios",
     )
 
 

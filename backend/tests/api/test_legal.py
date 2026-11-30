@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 import pytest
 
-PAGINAS = ("/privacidad", "/terminos", "/eliminar-cuenta")
+PAGINAS = ("/", "/privacidad", "/terminos", "/eliminar-cuenta")
 
 
 @pytest.mark.parametrize("ruta", PAGINAS)
@@ -16,6 +16,18 @@ def test_las_paginas_legales_son_publicas(client: TestClient, ruta: str) -> None
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/html")
     assert "Citurno" in response.text
+
+
+def test_la_portada_sirve_para_la_pantalla_de_consentimiento(
+    client: TestClient,
+) -> None:
+    """Google Cloud exige una página principal pública para el OAuth."""
+    body = client.get("/").text
+
+    assert "agenda" in body.lower()
+    assert "/privacidad" in body
+    assert "play.google.com/store/apps/details?id=com.jlaburto.citurno" in body
+    assert "Última actualización" not in body
 
 
 def test_la_politica_menciona_eliminacion_de_cuenta(client: TestClient) -> None:
