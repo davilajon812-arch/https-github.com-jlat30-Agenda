@@ -317,9 +317,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonClose => 'Close';
 
   @override
-  String get commonCall => 'Call';
-
-  @override
   String get commonAdd => 'Add';
 
   @override

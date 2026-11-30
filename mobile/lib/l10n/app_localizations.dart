@@ -692,12 +692,6 @@ abstract class AppLocalizations {
   /// **'Cerrar'**
   String get commonClose;
 
-  /// No description provided for @commonCall.
-  ///
-  /// In es, this message translates to:
-  /// **'Llamar'**
-  String get commonCall;
-
   /// No description provided for @commonAdd.
   ///
   /// In es, this message translates to:

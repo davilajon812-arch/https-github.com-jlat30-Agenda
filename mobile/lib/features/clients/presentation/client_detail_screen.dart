@@ -6,7 +6,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../core/utils/phone_launcher.dart';
 import '../../../core/utils/whatsapp_launcher.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../l10n/app_localizations.dart';
@@ -109,47 +108,25 @@ class ClientDetailScreen extends ConsumerWidget {
             const SizedBox(height: 18),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _ActionPill(
-                      icon: Icons.call,
-                      label: l10n.commonCall,
-                      background: AppTheme.primary,
-                      onPressed: () async {
-                        final opened = await openPhone(data.phone);
-                        if (!opened && context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(l10n.errorGeneric)),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _ActionPill(
-                      icon: Icons.chat_bubble_outline,
-                      label: l10n.agendaWhatsapp,
-                      background: AppTheme.success,
-                      onPressed: () async {
-                        final businessName = membership.business.name.isEmpty
-                            ? l10n.appTitle
-                            : membership.business.name;
-                        final opened = await openWhatsApp(
-                          phone: data.whatsappNumber,
-                          message:
-                              'Hola ${data.fullName}, te escribimos de $businessName.',
-                        );
-                        if (!opened && context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(l10n.errorGeneric)),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                ],
+              child: _ActionPill(
+                icon: Icons.chat_bubble_outline,
+                label: l10n.agendaWhatsapp,
+                background: AppTheme.success,
+                onPressed: () async {
+                  final businessName = membership.business.name.isEmpty
+                      ? l10n.appTitle
+                      : membership.business.name;
+                  final opened = await openWhatsApp(
+                    phone: data.whatsappNumber,
+                    message:
+                        'Hola ${data.fullName}, te escribimos de $businessName.',
+                  );
+                  if (!opened && context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.errorGeneric)),
+                    );
+                  }
+                },
               ),
             ),
             const SizedBox(height: 24),

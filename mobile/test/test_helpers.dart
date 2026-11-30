@@ -14,6 +14,7 @@ Widget wrapWidget(
   Widget child, {
   AppConfig? config,
   List<Override> overrides = const [],
+  ThemeData? theme,
 }) {
   return ProviderScope(
     overrides: [
@@ -22,6 +23,7 @@ Widget wrapWidget(
     ],
     child: MaterialApp(
       locale: const Locale('es'),
+      theme: theme,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: child,
