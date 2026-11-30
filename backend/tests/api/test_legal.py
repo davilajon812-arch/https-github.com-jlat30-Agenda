@@ -59,6 +59,17 @@ def test_la_pagina_de_eliminacion_explica_el_proceso(client: TestClient) -> None
     assert "Eliminar cuenta" in body
 
 
+def test_la_pagina_de_eliminacion_declara_la_conservacion(
+    client: TestClient,
+) -> None:
+    """Play exige indicar qué se conserva y por cuánto tiempo."""
+    body = client.get("/eliminar-cuenta").text
+
+    assert "Qué datos se eliminan" in body
+    assert "Qué datos se conservan" in body
+    assert "5 años" in body
+
+
 def test_sirve_el_archivo_de_verificacion_de_search_console(
     client: TestClient,
 ) -> None:

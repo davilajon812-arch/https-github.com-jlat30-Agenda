@@ -245,6 +245,9 @@ _DELETION = """
 <p>Únicamente los registros de facturación asociados a compras realizadas en
 Google Play, que debemos mantener por obligaciones fiscales y de auditoría. No
 contienen datos de tarjetas ni información de contacto de tus clientes.</p>
+<p>Esos registros se conservan durante un máximo de <strong>5 años</strong>
+desde la fecha de la compra y después se eliminan de forma definitiva. No se
+usan para ninguna otra finalidad y no se comparten con terceros.</p>
 
 <h2>Si no puedes acceder a la aplicación</h2>
 <p>Escríbenos a <a href="mailto:$email">$email</a> desde el correo con el que
