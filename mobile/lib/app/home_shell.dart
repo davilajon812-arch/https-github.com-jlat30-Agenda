@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../features/appointments/presentation/appointments_screen.dart';
 import '../features/appointments/presentation/income_screen.dart';
 import '../features/billing/presentation/billing_screen.dart';
+import '../features/billing/presentation/purchase_sync.dart';
 import '../features/clients/presentation/clients_screen.dart';
 import '../features/business/presentation/providers/business_providers.dart';
 import '../features/settings/presentation/settings_screen.dart';
@@ -27,7 +28,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     final businessName =
         ref.watch(activeBusinessProvider)?.business.name ?? l10n.appTitle;
 
-    return Scaffold(
+    return PurchaseSync(
+      child: Scaffold(
       appBar: AppBar(title: Text(businessName)),
       body: Column(
         children: [
@@ -77,6 +79,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
             label: l10n.navSettings,
           ),
         ],
+      ),
       ),
     );
   }

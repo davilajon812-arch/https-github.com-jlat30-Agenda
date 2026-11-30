@@ -1,8 +1,5 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -22,67 +19,7 @@ class BillingScreen extends ConsumerStatefulWidget {
 }
 
 class _BillingScreenState extends ConsumerState<BillingScreen> {
-  StreamSubscription<List<PurchaseDetails>>? _subscription;
   bool _restoring = false;
-  String? _purchaseError;
-
-  @override
-  void initState() {
-    super.initState();
-    _subscription = ref.read(playBillingProvider).purchaseStream.listen(
-          _onPurchases,
-          onError: (Object error) => setState(
-            () => _purchaseError = AppLocalizations.of(context).billingPurchaseError,
-          ),
-        );
-  }
-
-  @override
-  void dispose() {
-    _subscription?.cancel();
-    super.dispose();
-  }
-
-  /// Cada compra se verifica en el backend y solo después se completa en Play.
-  Future<void> _onPurchases(List<PurchaseDetails> purchases) async {
-    final membership = ref.read(activeBusinessProvider);
-    if (membership == null) return;
-    final l10n = AppLocalizations.of(context);
-    final billing = ref.read(playBillingProvider);
-
-    for (final purchase in purchases) {
-      switch (purchase.status) {
-        case PurchaseStatus.purchased:
-        case PurchaseStatus.restored:
-          final verified =
-              await ref.read(purchaseControllerProvider.notifier).verifyAndComplete(
-                    businessId: membership.business.id,
-                    productId: purchase.productID,
-                    purchaseToken: purchase.verificationData.serverVerificationData,
-                    complete: () => billing.complete(purchase),
-                  );
-          if (!mounted) return;
-          setState(() {
-            _purchaseError = verified ? null : l10n.billingPurchaseError;
-          });
-          if (verified) {
-            _showMessage(l10n.billingPurchaseSuccess);
-          }
-        case PurchaseStatus.error:
-          if (!mounted) return;
-          final failure = purchase.error;
-          if (failure != null) {
-            debugPrint('Play Billing: ${failure.code} — ${failure.message}');
-          }
-          setState(() => _purchaseError = l10n.billingPurchaseError);
-        case PurchaseStatus.pending:
-          // Pago diferido (efectivo, transferencia): Google aún no confirma.
-          ref.read(purchaseControllerProvider.notifier).markPaymentPending();
-        case PurchaseStatus.canceled:
-          break;
-      }
-    }
-  }
 
   void _showMessage(String message) {
     if (!mounted) return;
@@ -94,24 +31,21 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
     final productId = plan.playProductId;
     if (membership == null || productId == null) return;
 
-    final started = await ref.read(purchaseControllerProvider.notifier).purchase(
+    await ref.read(purchaseControllerProvider.notifier).purchase(
           businessId: membership.business.id,
           productId: productId,
         );
-
-    if (!started && mounted) {
-      final error = ref.read(purchaseControllerProvider).error;
-      if (error != null) setState(() => _purchaseError = error);
-    }
   }
 
   Future<void> _restore() async {
     final l10n = AppLocalizations.of(context);
-    setState(() {
-      _restoring = true;
-      _purchaseError = null;
-    });
-    await ref.read(playBillingProvider).restore();
+    setState(() => _restoring = true);
+    try {
+      await ref.read(playBillingProvider).restore();
+    } catch (error) {
+      debugPrint('Play Billing restore: $error');
+      if (mounted) _showMessage(l10n.billingPurchaseError);
+    }
     if (!mounted) return;
     setState(() => _restoring = false);
     _showMessage(l10n.billingRestoreStarted);
@@ -120,7 +54,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
   /// Reintenta verificar una compra que ya se cobró pero quedó sin completar.
   Future<void> _retryVerification() async {
     final l10n = AppLocalizations.of(context);
-    setState(() => _purchaseError = null);
+    ref.read(purchaseControllerProvider.notifier).clearError();
     final verified =
         await ref.read(purchaseControllerProvider.notifier).retryVerification();
     if (!mounted) return;
@@ -143,6 +77,13 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
     final entitlements = ref.watch(entitelementsProvider);
     final plans = ref.watch(plansProvider);
     final purchase = ref.watch(purchaseControllerProvider);
+
+    // El cobro lo procesa PurchaseSync; aquí solo se avisa del resultado.
+    ref.listen(purchaseControllerProvider, (previous, next) {
+      if (next.lastPlanId != null && next.lastPlanId != previous?.lastPlanId) {
+        _showMessage(l10n.billingPurchaseSuccess);
+      }
+    });
 
     return RefreshIndicator(
       onRefresh: () async {
@@ -184,11 +125,11 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                 ],
               ),
             ),
-          if (_purchaseError != null || purchase.error != null)
+          if (purchase.error != null)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Text(
-                _purchaseError ?? purchase.error!,
+                purchase.error!,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),

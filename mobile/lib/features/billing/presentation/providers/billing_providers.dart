@@ -195,6 +195,22 @@ class PurchaseController extends Notifier<PurchaseState> {
     state = state.copyWith(paymentPending: true, clearError: true);
   }
 
+  /// Fallo reportado por Play al comprar (tarjeta rechazada, sin conexión...).
+  void markPlayError() {
+    state = state.copyWith(
+      processing: false,
+      error: 'No se pudo completar la compra.',
+    );
+  }
+
+  /// La compra llegó sin token: no se puede verificar sin arriesgar el cobro.
+  void markVerificationFailed() {
+    state = state.copyWith(
+      processing: false,
+      error: 'No se pudo verificar la compra.',
+    );
+  }
+
   void clearError() => state = state.copyWith(clearError: true);
 
   void _rememberPending(
