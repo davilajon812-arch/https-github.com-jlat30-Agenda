@@ -36,6 +36,7 @@ class AppConfig {
     this.termsUrl = 'https://agendapro-api-469f.onrender.com/terminos',
     this.admobBannerUnitId = defaultTestBannerUnitId,
     this.googleServerClientId = '',
+    this.googleSignInEnabled = true,
   });
 
   /// Bloque de anuncios de prueba de Google (nunca genera ingresos).
@@ -73,6 +74,10 @@ class AppConfig {
       googleServerClientId: const String.fromEnvironment(
         'GOOGLE_WEB_CLIENT_ID',
       ),
+      googleSignInEnabled: const bool.fromEnvironment(
+        'GOOGLE_SIGN_IN_ENABLED',
+        defaultValue: true,
+      ),
     );
   }
 
@@ -108,10 +113,18 @@ class AppConfig {
   /// audiencia del token contra este valor.
   final String googleServerClientId;
 
+  /// Interruptor del acceso con Google.
+  ///
+  /// Se apaga con `GOOGLE_SIGN_IN_ENABLED=false` sin borrar el Client ID: la
+  /// build de Play lo mantiene oculto mientras la verificación de marca de
+  /// Google Cloud está pendiente, porque hasta entonces la pantalla de
+  /// consentimiento se muestra genérica y hay un tope de 100 usuarios.
+  final bool googleSignInEnabled;
+
   /// Sin Client ID Web el botón de Google no se muestra: pulsarlo solo daría
   /// un error de configuración al usuario.
   bool get isGoogleSignInConfigured =>
-      googleServerClientId.trim().isNotEmpty;
+      googleSignInEnabled && googleServerClientId.trim().isNotEmpty;
 
   /// applicationId de Android (necesario para el enlace de gestión de suscripción).
   final String androidPackageName;

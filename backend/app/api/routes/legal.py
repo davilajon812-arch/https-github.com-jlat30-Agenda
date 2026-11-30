@@ -8,12 +8,16 @@ servicio extra. Se sirven sin autenticación y con HTML mínimo autocontenido.
 
 from __future__ import annotations
 
+import re
 from string import Template
 
-from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import HTMLResponse, PlainTextResponse
 
 router = APIRouter(tags=["legal"])
+
+# Archivo de verificación de Search Console: `google` + token alfanumérico.
+_SITE_VERIFICATION = re.compile(r"^google[0-9a-zA-Z]+$")
 
 _PAGE = Template(
     """<!DOCTYPE html>
@@ -302,6 +306,24 @@ def home(request: Request) -> HTMLResponse:
         _HOME,
         meta="Gestión de citas y clientes para negocios de servicios",
     )
+
+
+@router.get(
+    "/{name}.html",
+    response_class=PlainTextResponse,
+    include_in_schema=False,
+)
+def site_verification(name: str) -> PlainTextResponse:
+    """Comprobante de propiedad para Google Search Console.
+
+    Google Cloud exige demostrar que controlas el dominio de la página
+    principal antes de verificar la marca OAuth. El backend no tiene carpeta
+    de estáticos, así que devuelve el contenido exacto que espera Google para
+    cualquier nombre `googleXXXX.html`, sin necesidad de desplegar un archivo.
+    """
+    if not _SITE_VERIFICATION.match(name):
+        raise HTTPException(status_code=404, detail="Not Found")
+    return PlainTextResponse(f"google-site-verification: {name}.html")
 
 
 @router.get("/privacidad", response_class=HTMLResponse, summary="Política de privacidad")

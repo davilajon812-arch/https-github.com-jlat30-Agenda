@@ -57,3 +57,16 @@ def test_la_pagina_de_eliminacion_explica_el_proceso(client: TestClient) -> None
 
     assert "Ajustes" in body
     assert "Eliminar cuenta" in body
+
+
+def test_sirve_el_archivo_de_verificacion_de_search_console(
+    client: TestClient,
+) -> None:
+    response = client.get("/google1a2b3c4d5e6f7890.html")
+
+    assert response.status_code == 200
+    assert response.text == "google-site-verification: google1a2b3c4d5e6f7890.html"
+
+
+def test_no_sirve_archivos_html_arbitrarios(client: TestClient) -> None:
+    assert client.get("/privado.html").status_code == 404

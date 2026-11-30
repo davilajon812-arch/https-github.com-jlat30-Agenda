@@ -25,5 +25,26 @@ void main() {
       expect(config.flavor, AppFlavor.prod);
       expect(config.isDev, isFalse);
     });
+
+    test('el interruptor de Google apaga el botón aunque haya Client ID', () {
+      const conClientId = AppConfig(
+        flavor: AppFlavor.prod,
+        supabaseUrl: '',
+        supabaseAnonKey: '',
+        apiBaseUrl: '',
+        googleServerClientId: '309065900074-abc.apps.googleusercontent.com',
+      );
+      const apagado = AppConfig(
+        flavor: AppFlavor.prod,
+        supabaseUrl: '',
+        supabaseAnonKey: '',
+        apiBaseUrl: '',
+        googleServerClientId: '309065900074-abc.apps.googleusercontent.com',
+        googleSignInEnabled: false,
+      );
+
+      expect(conClientId.isGoogleSignInConfigured, isTrue);
+      expect(apagado.isGoogleSignInConfigured, isFalse);
+    });
   });
 }
