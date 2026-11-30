@@ -89,7 +89,7 @@ Tus datos son tuyos: puedes eliminar tu cuenta y toda su información desde Ajus
 
 Política de privacidad: https://agendapro-api-469f.onrender.com/privacidad
 Términos del servicio: https://agendapro-api-469f.onrender.com/terminos
-Soporte: soporte@agendapro.app
+Soporte: davilajon812@gmail.com
 ```
 
 *(2359 caracteres de 4000)*

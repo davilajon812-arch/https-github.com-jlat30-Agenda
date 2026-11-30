@@ -63,7 +63,7 @@ class Settings(BaseSettings):
 
     # --- Legal (páginas públicas de privacidad y términos) ---
     legal_entity_name: str = "Citurno"
-    support_email: str = "soporte@agendapro.app"
+    support_email: str = "davilajon812@gmail.com"
 
     @field_validator("cors_origins", mode="before")
     @classmethod

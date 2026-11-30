@@ -34,6 +34,12 @@ def test_la_politica_declara_la_publicidad(client: TestClient) -> None:
     assert "plan Pro no se muestra ningún anuncio" in body.replace("\n", " ")
 
 
+def test_la_politica_muestra_el_correo_de_contacto(client: TestClient) -> None:
+    body = client.get("/privacidad").text
+
+    assert "davilajon812@gmail.com" in body
+
+
 def test_la_pagina_de_eliminacion_explica_el_proceso(client: TestClient) -> None:
     body = client.get("/eliminar-cuenta").text
 
