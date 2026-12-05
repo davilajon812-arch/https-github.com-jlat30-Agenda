@@ -34,6 +34,7 @@
   "errorEmailInUse": "Ese correo ya está registrado.",
   "errorNetwork": "Sin conexión. Revisa tu red e intenta otra vez.",
   "errorWeakPassword": "La contraseña es demasiado débil.",
+  "errorTooManyAttempts": "Demasiados registros seguidos. Espera unos minutos e inténtalo de nuevo.",
   "onboardingTitle": "Cuéntanos de tu negocio",
   "onboardingSubtitle": "Con estos datos armamos tu agenda.",
   "onboardingBusinessName": "Nombre del negocio",

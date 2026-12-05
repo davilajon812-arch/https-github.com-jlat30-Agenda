@@ -34,6 +34,7 @@
   "errorEmailInUse": "That email is already registered.",
   "errorNetwork": "No connection. Check your network and try again.",
   "errorWeakPassword": "That password is too weak.",
+  "errorTooManyAttempts": "Too many sign-ups in a row. Wait a few minutes and try again.",
   "onboardingTitle": "Tell us about your business",
   "onboardingSubtitle": "We use these details to set up your schedule.",
   "onboardingBusinessName": "Business name",

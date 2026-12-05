@@ -116,6 +116,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorWeakPassword => 'That password is too weak.';
 
   @override
+  String get errorTooManyAttempts =>
+      'Too many sign-ups in a row. Wait a few minutes and try again.';
+
+  @override
   String get onboardingTitle => 'Tell us about your business';
 
   @override

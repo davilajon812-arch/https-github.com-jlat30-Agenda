@@ -29,9 +29,13 @@ class PlayBilling {
   Future<bool> isAvailable() => _iap.isAvailable();
 
   /// Carga los productos de suscripción indicados.
+  ///
+  /// Si ya están en memoria (misma sesión) no se vuelve a consultar Play: la
+  /// llamada cruza al proceso de Play Store y tarda segundos.
   Future<bool> loadProducts(Iterable<String> productIds) async {
     final ids = productIds.where((id) => id.isNotEmpty).toSet();
     if (ids.isEmpty) return false;
+    if (ids.every(_products.containsKey)) return true;
     if (!await _iap.isAvailable()) return false;
 
     final response = await _iap.queryProductDetails(ids);

@@ -118,6 +118,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get errorWeakPassword => 'La contraseña es demasiado débil.';
 
   @override
+  String get errorTooManyAttempts =>
+      'Demasiados registros seguidos. Espera unos minutos e inténtalo de nuevo.';
+
+  @override
   String get onboardingTitle => 'Cuéntanos de tu negocio';
 
   @override

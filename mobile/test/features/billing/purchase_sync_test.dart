@@ -60,6 +60,12 @@ class _FakeAgendaApi extends AgendaApi {
   String? lastToken;
 
   @override
+  Future<List<Plan>> plans() async => const [
+        Plan(id: 'free', name: 'Gratis'),
+        Plan(id: 'pro', name: 'Pro', playProductId: 'citurno_pro_mensual'),
+      ];
+
+  @override
   Future<Entitlements> verifyPurchase({
     required String businessId,
     required String productId,
@@ -80,6 +86,9 @@ class _FakeBilling implements PlayBilling {
   int restoreCalls = 0;
   final List<String> completed = [];
 
+  /// Productos que la app pidió precargar.
+  final List<String> loadedIds = [];
+
   void emit(PurchaseDetails purchase) => _purchases.add([purchase]);
 
   @override
@@ -95,7 +104,10 @@ class _FakeBilling implements PlayBilling {
   Future<bool> isAvailable() async => true;
 
   @override
-  Future<bool> loadProducts(Iterable<String> productIds) async => false;
+  Future<bool> loadProducts(Iterable<String> productIds) async {
+    loadedIds.addAll(productIds);
+    return false;
+  }
 
   @override
   Future<PurchaseStartResult> buySubscription(String productId) async =>
@@ -159,6 +171,17 @@ void main() {
       billing.restoreCalls,
       1,
       reason: 'sin esto una compra interrumpida queda sin confirmar y se reembolsa',
+    );
+  });
+
+  testWidgets('al iniciar deja precargado el producto de Play', (tester) async {
+    final billing = await _pump(tester, _FakeAgendaApi(supabaseClient: supabase));
+    await tester.pumpAndSettle();
+
+    expect(
+      billing.loadedIds,
+      ['citurno_pro_mensual'],
+      reason: 'así la pantalla de Planes abre con el precio ya resuelto',
     );
   });
 

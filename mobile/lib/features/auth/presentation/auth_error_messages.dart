@@ -42,6 +42,14 @@ String authErrorMessage(AppLocalizations l10n, Object error) {
     if (code == 'weak_password') {
       return l10n.errorWeakPassword;
     }
+    if (code == 'over_email_send_rate_limit' ||
+        code == 'over_request_rate_limit' ||
+        code == 'over_sms_send_rate_limit' ||
+        error.statusCode == '429' ||
+        message.contains('rate limit') ||
+        message.contains('too many')) {
+      return l10n.errorTooManyAttempts;
+    }
     if (error.statusCode == '0') {
       return l10n.errorNetwork;
     }

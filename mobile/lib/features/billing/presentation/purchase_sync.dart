@@ -6,6 +6,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../../core/providers/app_providers.dart';
 import '../../business/presentation/providers/business_providers.dart';
+import '../domain/plan.dart';
 import 'providers/billing_providers.dart';
 
 /// Escucha la cola de compras de Play durante toda la sesión.
@@ -33,13 +34,30 @@ class _PurchaseSyncState extends ConsumerState<PurchaseSync> {
           _onPurchases,
           onError: (Object error) => debugPrint('Play Billing stream: $error'),
         );
-    WidgetsBinding.instance.addPostFrameCallback((_) => _recoverPending());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _startBilling());
   }
 
   @override
   void dispose() {
     _subscription?.cancel();
     super.dispose();
+  }
+
+  /// Recupera compras sin confirmar y deja el precio de los planes cacheado.
+  ///
+  /// El catálogo de planes se pide en paralelo (es HTTP al backend) pero la
+  /// consulta a Play va después del `restore`: ambas usan el mismo cliente de
+  /// facturación y se turnan, así que lanzarlas juntas solo las frena.
+  Future<void> _startBilling() async {
+    final plans = ref.read(plansProvider.future).then<List<Plan>?>(
+          (value) => value,
+          onError: (Object error) {
+            debugPrint('Play Billing planes: $error');
+            return null;
+          },
+        );
+    await _recoverPending();
+    await _warmProducts(plans);
   }
 
   /// Pregunta a Play por compras sin confirmar; llegan por el stream.
@@ -49,6 +67,21 @@ class _PurchaseSyncState extends ConsumerState<PurchaseSync> {
     } catch (error) {
       // Sin Play Store o sin red: se reintenta en la próxima apertura.
       debugPrint('Play Billing restore: $error');
+    }
+  }
+
+  /// Deja cacheados los productos de Play para que la pantalla de Planes abra
+  /// con el precio ya resuelto en vez de esperar a la tienda.
+  Future<void> _warmProducts(Future<List<Plan>?> plans) async {
+    final loaded = await plans;
+    if (loaded == null) return;
+    final ids =
+        loaded.map((plan) => plan.playProductId).whereType<String>().toSet();
+    if (ids.isEmpty) return;
+    try {
+      await ref.read(playBillingProvider).loadProducts(ids);
+    } catch (error) {
+      debugPrint('Play Billing productos: $error');
     }
   }
 
