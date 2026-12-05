@@ -302,6 +302,12 @@ abstract class AppLocalizations {
   /// **'La contraseña es demasiado débil.'**
   String get errorWeakPassword;
 
+  /// No description provided for @errorTooManyAttempts.
+  ///
+  /// In es, this message translates to:
+  /// **'Demasiados registros seguidos. Espera unos minutos e inténtalo de nuevo.'**
+  String get errorTooManyAttempts;
+
   /// No description provided for @onboardingTitle.
   ///
   /// In es, this message translates to:
