@@ -77,8 +77,10 @@ class _BannerAdSlotState extends ConsumerState<_BannerAdSlot> {
         },
         onAdFailedToLoad: (ad, error) {
           ad.dispose();
+          // Sin anuncio no se deja un hueco vacío. Código 3 = no fill: Google
+          // no tiene anuncio que servir, algo normal antes de publicar.
+          debugPrint('AdMob: banner no cargado (${error.code}) ${error.message}');
           if (!mounted || ad != _banner) return;
-          // Sin anuncio no se deja un hueco vacío.
           setState(() {
             _banner = null;
             _failed = true;

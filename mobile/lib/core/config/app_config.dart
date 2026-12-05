@@ -35,6 +35,7 @@ class AppConfig {
         'https://agendapro-api-469f.onrender.com/privacidad',
     this.termsUrl = 'https://agendapro-api-469f.onrender.com/terminos',
     this.admobBannerUnitId = defaultTestBannerUnitId,
+    this.admobTestDeviceIds = const [],
     this.googleServerClientId = '',
     this.googleSignInEnabled = true,
   });
@@ -71,6 +72,11 @@ class AppConfig {
         'ADMOB_BANNER_UNIT_ID',
         defaultValue: defaultTestBannerUnitId,
       ),
+      admobTestDeviceIds: const String.fromEnvironment('ADMOB_TEST_DEVICE_IDS')
+          .split(',')
+          .map((id) => id.trim())
+          .where((id) => id.isNotEmpty)
+          .toList(growable: false),
       googleServerClientId: const String.fromEnvironment(
         'GOOGLE_WEB_CLIENT_ID',
       ),
@@ -105,6 +111,14 @@ class AppConfig {
 
   /// Bloque de anuncios del plan Gratis.
   final String admobBannerUnitId;
+
+  /// Dispositivos que deben recibir anuncios de prueba.
+  ///
+  /// Llega por `ADMOB_TEST_DEVICE_IDS` (separados por coma). Sirve para ver el
+  /// banner en un teléfono real antes de que la app esté publicada, cuando
+  /// Google todavía responde `no fill` a las peticiones normales. El ID aparece
+  /// en el logcat: "Use RequestConfiguration.Builder().setTestDeviceIds(...)".
+  final List<String> admobTestDeviceIds;
 
   /// Client ID **Web** del proyecto de Google Cloud.
   ///

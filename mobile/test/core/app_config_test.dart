@@ -26,8 +26,13 @@ void main() {
       expect(config.isDev, isFalse);
     });
 
-    test('el interruptor de Google apaga el botón aunque haya Client ID', () {
-      const conClientId = AppConfig(
+    test('sin ADMOB_TEST_DEVICE_IDS no hay dispositivos de prueba', () {
+      final config = AppConfig.fromEnvironment();
+
+      expect(config.admobTestDeviceIds, isEmpty);
+    });
+
+    test('el interruptor de Google apaga el botón aunque haya Client ID', () {      const conClientId = AppConfig(
         flavor: AppFlavor.prod,
         supabaseUrl: '',
         supabaseAnonKey: '',

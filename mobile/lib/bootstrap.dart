@@ -13,9 +13,18 @@ import 'core/providers/app_providers.dart';
 import 'l10n/app_localizations.dart';
 
 /// Inicializa el SDK de anuncios solo en Android; un fallo no rompe la app.
-Future<void> _initializeAds() async {
+Future<void> _initializeAds(AppConfig config) async {
   if (!Platform.isAndroid) return;
   try {
+    final testDevices = config.admobTestDeviceIds;
+    if (testDevices.isNotEmpty) {
+      // En un dispositivo declarado como prueba, Google sirve anuncios de
+      // prueba siempre: es la única forma de ver el banner antes de publicar.
+      await MobileAds.instance.updateRequestConfiguration(
+        RequestConfiguration(testDeviceIds: testDevices),
+      );
+      debugPrint('AdMob: dispositivo de prueba ${testDevices.join(', ')}');
+    }
     await MobileAds.instance.initialize();
   } catch (error) {
     debugPrint('No se pudo inicializar Google Mobile Ads: $error');
@@ -43,7 +52,7 @@ Future<void> bootstrap({AppConfig? config}) async {
 
   // Los anuncios del plan Gratis necesitan el SDK inicializado. Se hace sin
   // bloquear el arranque: si falla, la app sigue funcionando sin banner.
-  unawaited(_initializeAds());
+  unawaited(_initializeAds(appConfig));
 
   runApp(
     ProviderScope(
