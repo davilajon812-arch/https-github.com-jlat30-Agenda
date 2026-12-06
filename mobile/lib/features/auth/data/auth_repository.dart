@@ -22,12 +22,16 @@ class EmailAlreadyRegistered implements Exception {
 
 /// Operaciones de autenticación contra Supabase Auth.
 class AuthRepository {
-  AuthRepository(this._client);
+  AuthRepository(this._client, {String? passwordResetUrl})
+      : _passwordResetUrl = passwordResetUrl;
 
   /// `initialize()` debe ocurrir una sola vez por proceso.
   static Future<void>? _googleInitialization;
 
   final SupabaseClient _client;
+
+  /// Destino del enlace de recuperación; vacío usa la Site URL del proyecto.
+  final String? _passwordResetUrl;
 
   Session? get currentSession => _client.auth.currentSession;
 
@@ -128,7 +132,10 @@ class AuthRepository {
   }
 
   Future<void> sendPasswordReset(String email) async {
-    await _client.auth.resetPasswordForEmail(email.trim());
+    await _client.auth.resetPasswordForEmail(
+      email.trim(),
+      redirectTo: _passwordResetUrl,
+    );
   }
 
   Future<void> signOut() async {

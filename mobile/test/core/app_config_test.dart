@@ -32,6 +32,12 @@ void main() {
       expect(config.admobTestDeviceIds, isEmpty);
     });
 
+    test('el enlace de recuperación no depende de la Site URL', () {
+      final config = AppConfig.fromEnvironment();
+
+      expect(config.passwordResetUrl, 'https://citurno.app/restablecer');
+    });
+
     test('el interruptor de Google apaga el botón aunque haya Client ID', () {      const conClientId = AppConfig(
         flavor: AppFlavor.prod,
         supabaseUrl: '',

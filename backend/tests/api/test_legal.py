@@ -6,6 +6,8 @@ from fastapi.testclient import TestClient
 
 import pytest
 
+from app.core.config import Settings
+
 PAGINAS = ("/", "/privacidad", "/terminos", "/eliminar-cuenta")
 
 
@@ -80,6 +82,31 @@ def test_la_pagina_de_confirmacion_explica_el_siguiente_paso(
     assert "Correo confirmado" in response.text
     assert "Abrir Citurno en Google Play" in response.text
     assert "citurno.app" not in response.text  # no filtra el host interno
+
+
+def test_la_pagina_de_restablecer_pide_la_contrasena_nueva(
+    client: TestClient,
+) -> None:
+    """El enlace del correo de recuperación aterriza aquí, no en /confirmar."""
+    response = client.get("/restablecer")
+
+    assert response.status_code == 200
+    assert "Elige una contraseña nueva" in response.text
+    assert "/auth/v1/user" in response.text
+    assert response.headers["cache-control"] == "no-store"
+
+
+def test_la_pagina_de_restablecer_usa_solo_la_clave_publica(
+    client: TestClient, app_settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(app_settings, "supabase_url", "https://proyecto.supabase.co")
+    monkeypatch.setattr(app_settings, "supabase_anon_key", "clave-publica")
+    monkeypatch.setattr(app_settings, "supabase_service_role_key", "clave-secreta")
+
+    body = client.get("/restablecer").text
+
+    assert "clave-publica" in body
+    assert "clave-secreta" not in body
 
 
 def test_sirve_el_archivo_de_verificacion_de_search_console(

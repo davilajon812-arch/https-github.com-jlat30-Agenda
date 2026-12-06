@@ -28,7 +28,10 @@ final sharedPreferencesProvider = Provider<SharedPreferences>(
 );
 
 final authRepositoryProvider = Provider<AuthRepository>(
-  (ref) => AuthRepository(ref.watch(supabaseClientProvider)),
+  (ref) => AuthRepository(
+    ref.watch(supabaseClientProvider),
+    passwordResetUrl: ref.watch(appConfigProvider).passwordResetUrl,
+  ),
 );
 
 final businessRepositoryProvider = Provider<BusinessRepository>(

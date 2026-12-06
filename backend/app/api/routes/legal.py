@@ -276,6 +276,154 @@ el correo y la contraseña que registraste.</p>
 """
 
 
+_RESET_PAGE = """<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nueva contraseña · Citurno</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2rem 1.25rem 4rem;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6; color: #1f2937; background: #f8fafc;
+  }
+  main { max-width: 26rem; margin: 0 auto; }
+  .brand { color: #0F766E; font-weight: 700; letter-spacing: .02em;
+           font-size: .8rem; text-transform: uppercase; }
+  h1 { font-size: 1.5rem; margin: .25rem 0 1.25rem; }
+  label { display: block; font-size: .9rem; margin: 1rem 0 .3rem; }
+  input {
+    width: 100%; padding: .75rem .9rem; font-size: 1rem;
+    border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #111;
+  }
+  input:focus { outline: 2px solid #0F766E; outline-offset: 1px; }
+  button {
+    width: 100%; margin-top: 1.5rem; padding: .8rem 1rem;
+    font-size: 1rem; font-weight: 600; color: #fff; background: #0F766E;
+    border: 0; border-radius: 10px; cursor: pointer;
+  }
+  button:disabled { opacity: .6; cursor: default; }
+  .msg { margin-top: 1.25rem; padding: .85rem 1rem; border-radius: 10px;
+         font-size: .92rem; }
+  .msg.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .msg.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .hint { font-size: .82rem; color: #6b7280; margin-top: .4rem; }
+  a.cta { display: inline-block; margin-top: 1.25rem; padding: .7rem 1.1rem;
+          background: #0F766E; color: #fff; text-decoration: none;
+          border-radius: 10px; font-weight: 600; font-size: .92rem; }
+  .hidden { display: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0f172a; color: #e2e8f0; }
+    input { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+    .hint { color: #94a3b8; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Citurno</div>
+  <h1>Elige una contraseña nueva</h1>
+
+  <form id="form" class="hidden">
+    <label for="p1">Contraseña nueva</label>
+    <input id="p1" type="password" autocomplete="new-password" minlength="8" required>
+    <div class="hint">Mínimo 8 caracteres.</div>
+
+    <label for="p2">Repite la contraseña</label>
+    <input id="p2" type="password" autocomplete="new-password" minlength="8" required>
+
+    <button id="send" type="submit">Guardar contraseña</button>
+  </form>
+
+  <div id="msg" class="msg error hidden"></div>
+  <div id="done" class="hidden">
+    <div class="msg ok">Listo. Tu contraseña quedó actualizada.</div>
+    <p class="hint">Vuelve a la aplicación Citurno y entra con tu correo y la
+    contraseña nueva.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.jlaburto.citurno">Abrir Citurno</a>
+  </div>
+</main>
+<script>
+  var SUPABASE_URL = "__SUPABASE_URL__";
+  var ANON_KEY = "__ANON_KEY__";
+
+  var msg = document.getElementById("msg");
+  var form = document.getElementById("form");
+  var done = document.getElementById("done");
+  var send = document.getElementById("send");
+
+  function showError(text) {
+    msg.textContent = text;
+    msg.classList.remove("hidden");
+  }
+
+  function param(name) {
+    var hash = new URLSearchParams(location.hash.slice(1));
+    var query = new URLSearchParams(location.search);
+    return hash.get(name) || query.get(name);
+  }
+
+  var token = param("access_token");
+  var linkError = param("error_description") || param("error");
+
+  if (linkError) {
+    showError("Este enlace ya no es válido. Pide uno nuevo desde la app en "
+      + "\u00ab\u00bfOlvidaste tu contrase\u00f1a?\u00bb.");
+  } else if (!token) {
+    showError("Abre esta p\u00e1gina desde el enlace que te enviamos por correo.");
+  } else {
+    form.classList.remove("hidden");
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    var p1 = document.getElementById("p1").value;
+    var p2 = document.getElementById("p2").value;
+
+    if (p1.length < 8) { showError("La contrase\u00f1a debe tener al menos 8 caracteres."); return; }
+    if (p1 !== p2) { showError("Las dos contrase\u00f1as no coinciden."); return; }
+
+    msg.classList.add("hidden");
+    send.disabled = true;
+
+    try {
+      var response = await fetch(SUPABASE_URL + "/auth/v1/user", {
+        method: "PUT",
+        headers: {
+          "apikey": ANON_KEY,
+          "Authorization": "Bearer " + token,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ password: p1 })
+      });
+
+      if (!response.ok) {
+        var detail = "";
+        try { detail = (await response.json()).msg || ""; } catch (_) {}
+        showError(detail || "No se pudo cambiar la contrase\u00f1a. El enlace pudo caducar; "
+          + "pide uno nuevo desde la app.");
+        send.disabled = false;
+        return;
+      }
+
+      form.classList.add("hidden");
+      done.classList.remove("hidden");
+      history.replaceState(null, "", location.pathname);
+    } catch (_) {
+      showError("Sin conexi\u00f3n. Revisa tu red e int\u00e9ntalo otra vez.");
+      send.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
+"""
+
+
 _HOME = """
 <div class="hero">
 <p>Citurno es la agenda para negocios de servicios: barberías, peluquerías,
@@ -359,6 +507,34 @@ def email_confirmed(request: Request) -> HTMLResponse:
         "Correo confirmado",
         _CONFIRM,
         meta="Gracias por confirmar tu correo",
+    )
+
+
+@router.get(
+    "/restablecer",
+    response_class=HTMLResponse,
+    summary="Nueva contraseña",
+)
+def reset_password(request: Request) -> HTMLResponse:
+    """Formulario para elegir contraseña nueva desde el correo de Supabase.
+
+    El enlace de recuperación llega con el token en el *fragment* de la URL, así
+    que la contraseña se cambia desde el navegador del usuario y nunca pasa por
+    este servidor. El `redirectTo` de la app apunta aquí.
+    """
+    settings = request.app.state.settings
+    page = (
+        _RESET_PAGE.replace("__SUPABASE_URL__", settings.supabase_url.rstrip("/"))
+        .replace("__ANON_KEY__", settings.supabase_anon_key)
+        .replace("__ENTITY__", settings.legal_entity_name)
+    )
+    return HTMLResponse(
+        page,
+        headers={
+            # El token viaja en la URL: no se comparte con terceros ni se cachea.
+            "Cache-Control": "no-store",
+            "Referrer-Policy": "no-referrer",
+        },
     )
 
 

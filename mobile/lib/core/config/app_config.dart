@@ -34,6 +34,7 @@ class AppConfig {
     this.privacyPolicyUrl =
         'https://citurno.app/privacidad',
     this.termsUrl = 'https://citurno.app/terminos',
+    this.passwordResetUrl = 'https://citurno.app/restablecer',
     this.admobBannerUnitId = defaultTestBannerUnitId,
     this.admobTestDeviceIds = const [],
     this.googleServerClientId = '',
@@ -67,6 +68,10 @@ class AppConfig {
       termsUrl: const String.fromEnvironment(
         'TERMS_URL',
         defaultValue: 'https://citurno.app/terminos',
+      ),
+      passwordResetUrl: const String.fromEnvironment(
+        'PASSWORD_RESET_URL',
+        defaultValue: 'https://citurno.app/restablecer',
       ),
       admobBannerUnitId: const String.fromEnvironment(
         'ADMOB_BANNER_UNIT_ID',
@@ -108,6 +113,12 @@ class AppConfig {
   /// Páginas legales públicas servidas por el backend.
   final String privacyPolicyUrl;
   final String termsUrl;
+
+  /// Página donde Supabase deja al usuario tras el enlace de recuperación.
+  ///
+  /// Sin esto el correo apunta a la *Site URL* del proyecto (`/confirmar`) y el
+  /// usuario acaba en "correo confirmado" sin poder poner una contraseña nueva.
+  final String passwordResetUrl;
 
   /// Bloque de anuncios del plan Gratis.
   final String admobBannerUnitId;
