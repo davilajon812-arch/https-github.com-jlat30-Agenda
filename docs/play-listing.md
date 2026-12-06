@@ -80,7 +80,7 @@ TU NEGOCIO, DESDE EL TELÉFONO
 
 PLANES
 • Gratis: con anuncios, 1 empleado, hasta 100 citas al mes y 50 reservas por el enlace público.
-• Pro: 5 USD al mes. Sin anuncios, sin límites y con varios negocios. El precio final lo muestra Google Play en tu moneda e impuestos. Se cancela cuando quieras desde Google Play.
+• Pro: 4,99 USD al mes (en tu moneda lo muestra Google Play antes de pagar). Sin anuncios, sin límites y con varios negocios. El precio final lo muestra Google Play en tu moneda e impuestos. Se cancela cuando quieras desde Google Play.
 
 PENSADA PARA LATINOAMÉRICA
 Precios en tu moneda, horarios en tu zona horaria y soporte en español.
@@ -137,8 +137,10 @@ Pro ya está activa, así que no hace falta comprar nada. En Ajustes → Mi nego
 - **No usar superlativos** ("la mejor", "la nº1") ni repetir palabras clave.
 - **Anuncios**: la ficha debe declarar que la app contiene anuncios. Si se
   omite, Play rechaza la versión.
-- **Precio**: el plan Pro se describe como 5 USD al mes porque es el precio base
-  configurado en Play Console. Si cambia, hay que actualizar el texto.
+- **Precio**: el plan Pro se describe como 4,99 USD al mes porque es el precio
+  base configurado en Play Console (región US/NI). Ese mismo texto ya aclara que
+  la moneda e impuestos los muestra Google Play antes de pagar. Si cambia,
+  actualiza el texto.
 - **Nombre**: se descartaron dos nombres antes de llegar a este. "Citaly"
   porque ya existe *Citaly - Reserva y gestión* (`com.citaly.app`, de
   Digital-Nest, mismo rubro) y "Turnia" porque hay *Turnia: Cuadrante de
