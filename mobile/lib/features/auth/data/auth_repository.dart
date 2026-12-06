@@ -14,6 +14,12 @@ class GoogleSignInTokenUnavailable implements Exception {
   const GoogleSignInTokenUnavailable();
 }
 
+/// El correo ya tiene cuenta. Supabase no lo dice explícitamente (protección
+/// de enumeración), pero devuelve un usuario sin identidades.
+class EmailAlreadyRegistered implements Exception {
+  const EmailAlreadyRegistered();
+}
+
 /// Operaciones de autenticación contra Supabase Auth.
 class AuthRepository {
   AuthRepository(this._client);
@@ -101,7 +107,7 @@ class AuthRepository {
     String? phone,
     String locale = 'es',
   }) async {
-    await _client.auth.signUp(
+    final response = await _client.auth.signUp(
       email: email.trim(),
       password: password,
       data: {
@@ -110,6 +116,15 @@ class AuthRepository {
         'locale': locale,
       },
     );
+
+    // Con la protección de enumeración activada, Supabase responde 200 sin
+    // sesión cuando el correo ya existe, para no revelar qué cuentas hay. La
+    // única señal es que el usuario vuelve sin identidades: sin esto la app
+    // diría "revisa tu correo" a alguien que ya tiene cuenta.
+    final identities = response.user?.identities;
+    if (identities != null && identities.isEmpty) {
+      throw const EmailAlreadyRegistered();
+    }
   }
 
   Future<void> sendPasswordReset(String email) async {

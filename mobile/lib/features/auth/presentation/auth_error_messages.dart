@@ -10,6 +10,9 @@ import '../data/auth_repository.dart';
 
 /// Traduce los errores de Supabase Auth a mensajes de la interfaz.
 String authErrorMessage(AppLocalizations l10n, Object error) {
+  if (error is EmailAlreadyRegistered) {
+    return l10n.errorEmailInUse;
+  }
   if (error is GoogleSignInEmailInUse) {
     return l10n.authGoogleEmailExists;
   }

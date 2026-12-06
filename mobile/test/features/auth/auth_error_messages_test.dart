@@ -22,6 +22,16 @@ void main() {
     );
   });
 
+  test('una cuenta que ya existe invita a entrar, no a esperar un correo', () {
+    // Supabase devuelve 200 sin sesión y sin identidades cuando el correo ya
+    // está registrado; sin este caso el usuario esperaría un correo que nunca
+    // se envía.
+    expect(
+      authErrorMessage(l10n, const EmailAlreadyRegistered()),
+      l10n.errorEmailInUse,
+    );
+  });
+
   test('el límite de correos de Supabase se explica, no se oculta', () {
     // Durante una prueba cerrada varios registros seguidos disparan el límite
     // del servidor de correo y el usuario debe saber que basta con esperar.
