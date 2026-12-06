@@ -70,6 +70,18 @@ def test_la_pagina_de_eliminacion_declara_la_conservacion(
     assert "5 años" in body
 
 
+def test_la_pagina_de_confirmacion_explica_el_siguiente_paso(
+    client: TestClient,
+) -> None:
+    """El enlace del correo de Supabase (Site URL) apunta aquí."""
+    response = client.get("/confirmar")
+
+    assert response.status_code == 200
+    assert "Correo confirmado" in response.text
+    assert "Abrir Citurno en Google Play" in response.text
+    assert "citurno.app" not in response.text  # no filtra el host interno
+
+
 def test_sirve_el_archivo_de_verificacion_de_search_console(
     client: TestClient,
 ) -> None:

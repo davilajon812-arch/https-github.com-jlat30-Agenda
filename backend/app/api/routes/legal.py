@@ -256,6 +256,26 @@ solicitud en un plazo máximo de 30 días.</p>
 """
 
 
+_CONFIRM = """
+<p>Tu correo quedó confirmado. Ya puedes volver a Citurno e iniciar sesión con
+el correo y la contraseña que registraste.</p>
+<p>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.jlaburto.citurno">Abrir Citurno en Google Play</a>
+</p>
+<h2>¿Y ahora qué?</h2>
+<ul>
+  <li>Abre la app y entra con tu correo y tu contraseña.</li>
+  <li>Si dejaste la app abierta en la pantalla de registro, ciérrala y vuelve
+      a abrirla para que tome el correo ya confirmado.</li>
+  <li>Si no recuerdas la contraseña, usa <strong>¿Olvidaste tu contraseña?</strong>
+      en la pantalla de acceso.</li>
+</ul>
+<h2>¿No fuiste tú?</h2>
+<p>Si alguien creó una cuenta con tu correo sin tu permiso, escríbenos a
+<a href="mailto:$email">$email</a> y la eliminamos.</p>
+"""
+
+
 _HOME = """
 <div class="hero">
 <p>Citurno es la agenda para negocios de servicios: barberías, peluquerías,
@@ -319,6 +339,26 @@ def home(request: Request) -> HTMLResponse:
         "Agenda y citas para tu negocio",
         _HOME,
         meta="Gestión de citas y clientes para negocios de servicios",
+    )
+
+
+@router.get(
+    "/confirmar",
+    response_class=HTMLResponse,
+    summary="Correo confirmado",
+)
+def email_confirmed(request: Request) -> HTMLResponse:
+    """Destino del enlace de confirmación que Supabase envía por correo.
+
+    Esta URL va en **Authentication → URL Configuration → Site URL**. Sin ella
+    el enlace apunta al `localhost:3000` por defecto y el usuario ve
+    `ERR_CONNECTION_REFUSED` justo después de confirmar.
+    """
+    return _render(
+        request,
+        "Correo confirmado",
+        _CONFIRM,
+        meta="Gracias por confirmar tu correo",
     )
 
 
