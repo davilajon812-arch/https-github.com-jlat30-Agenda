@@ -54,7 +54,7 @@ El negocio demo también tiene el **enlace público de reservas encendido**
 cliente final sin cuenta:
 
 ```
-https://agendapro-api-469f.onrender.com/r/barberia-demo
+https://citurno.app/r/barberia-demo
 ```
 
 ## Dónde se usan las credenciales

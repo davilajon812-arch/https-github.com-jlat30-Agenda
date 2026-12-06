@@ -86,7 +86,7 @@ apaga el enlace, se copia, se comparte y se ve el QR para imprimir.
 Para el negocio demo ya viene encendido y el enlace es:
 
 ```
-https://agendapro-api-469f.onrender.com/r/barberia-demo
+https://citurno.app/r/barberia-demo
 ```
 
 ## El cliente sin cuenta, desde la app

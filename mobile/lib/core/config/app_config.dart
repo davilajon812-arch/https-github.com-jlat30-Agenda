@@ -32,8 +32,8 @@ class AppConfig {
     this.publicBaseUrl = '',
     this.androidPackageName = 'com.jlaburto.citurno',
     this.privacyPolicyUrl =
-        'https://agendapro-api-469f.onrender.com/privacidad',
-    this.termsUrl = 'https://agendapro-api-469f.onrender.com/terminos',
+        'https://citurno.app/privacidad',
+    this.termsUrl = 'https://citurno.app/terminos',
     this.admobBannerUnitId = defaultTestBannerUnitId,
     this.admobTestDeviceIds = const [],
     this.googleServerClientId = '',
@@ -62,11 +62,11 @@ class AppConfig {
       ),
       privacyPolicyUrl: const String.fromEnvironment(
         'PRIVACY_POLICY_URL',
-        defaultValue: 'https://agendapro-api-469f.onrender.com/privacidad',
+        defaultValue: 'https://citurno.app/privacidad',
       ),
       termsUrl: const String.fromEnvironment(
         'TERMS_URL',
-        defaultValue: 'https://agendapro-api-469f.onrender.com/terminos',
+        defaultValue: 'https://citurno.app/terminos',
       ),
       admobBannerUnitId: const String.fromEnvironment(
         'ADMOB_BANNER_UNIT_ID',

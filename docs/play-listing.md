@@ -87,8 +87,8 @@ Precios en tu moneda, horarios en tu zona horaria y soporte en español.
 
 Tus datos son tuyos: puedes eliminar tu cuenta y toda su información desde Ajustes, cuando quieras.
 
-Política de privacidad: https://agendapro-api-469f.onrender.com/privacidad
-Términos del servicio: https://agendapro-api-469f.onrender.com/terminos
+Política de privacidad: https://citurno.app/privacidad
+Términos del servicio: https://citurno.app/terminos
 Soporte: davilajon812@gmail.com
 ```
 

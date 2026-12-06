@@ -28,7 +28,7 @@ la app se comporta como antes: correo y contraseña.
 2. **APIs y servicios → Pantalla de consentimiento de OAuth**:
    - Tipo de usuario: **Externo**.
    - Nombre de la app: `Citurno`, correo de soporte, logo y dominio
-     (`agendapro-api-469f.onrender.com`).
+     (`citurno.app`, verificado en Search Console).
    - Permisos: `email` y `profile` (no requieren verificación de Google).
    - **Publicar la app**. Si queda en *Testing*, solo entran los 100 testers
      que agregues a mano.

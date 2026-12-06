@@ -169,6 +169,6 @@ como secretos y verificar que `GET /health` responda 200.
 - La app no custodia dinero ni ofrece billeteras o préstamos.
 - La suscripción en Android se cobra únicamente con Google Play Billing.
 - La app permite **eliminar la cuenta y sus datos** desde Ajustes, y publica su
-  [política de privacidad](https://agendapro-api-469f.onrender.com/privacidad) y
-  la página de [eliminación de cuenta](https://agendapro-api-469f.onrender.com/eliminar-cuenta).
+  [política de privacidad](https://citurno.app/privacidad) y
+  la página de [eliminación de cuenta](https://citurno.app/eliminar-cuenta).
 - Solo se declaran los permisos estrictamente necesarios (`INTERNET`).
