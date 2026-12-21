@@ -14,6 +14,24 @@ erDiagram
     BUSINESSES ||--o{ APPOINTMENTS : "citas"
     BUSINESSES ||--o{ SUBSCRIPTIONS : "suscripción"
     BUSINESSES ||--o{ USAGE_COUNTERS : "consumo mensual"
+    BUSINESSES ||--o{ BUSINESS_FEATURES : "módulos configurados"
+    BUSINESSES ||--o{ QUOTATIONS : "cotizaciones"
+    QUOTATIONS ||--o{ QUOTATION_ITEMS : "conceptos"
+    CLIENTS ||--o{ QUOTATIONS : "cliente (instantánea)"
+    BUSINESSES ||--o{ ORDERS : "pedidos"
+    ORDERS ||--o{ ORDER_ITEMS : "conceptos"
+    CLIENTS ||--o{ ORDERS : "cliente (instantánea)"
+    BUSINESSES ||--o{ MEMBERSHIP_PLANS : "planes de membresía"
+    BUSINESSES ||--o{ MEMBERSHIPS : "membresías vendidas"
+    MEMBERSHIP_PLANS ||--o{ MEMBERSHIPS : "plan (instantánea)"
+    CLIENTS ||--o{ MEMBERSHIPS : "cliente (instantánea)"
+    BUSINESSES ||--o{ RENTAL_RESOURCES : "recursos alquilables"
+    BUSINESSES ||--o{ RENTAL_BOOKINGS : "alquileres"
+    RENTAL_RESOURCES ||--o{ RENTAL_BOOKINGS : "recurso (instantánea)"
+    CLIENTS ||--o{ RENTAL_BOOKINGS : "cliente (instantánea)"
+    BUSINESSES ||--o{ GROUP_CLASSES : "clases grupales"
+    GROUP_CLASSES ||--o{ CLASS_ENROLLMENTS : "inscripciones"
+    CLIENTS ||--o{ CLASS_ENROLLMENTS : "cliente (instantánea)"
 
     BUSINESSES ||--o{ STAFF_MEMBERS : "empleados"
     STAFF_MEMBERS ||--o{ STAFF_SCHEDULES : "horario semanal"
@@ -157,7 +175,185 @@ erDiagram
         integer appointments_count
         integer messages_count
     }
+
+    BUSINESS_FEATURES {
+        uuid business_id PK, FK
+        text feature_code PK
+        boolean enabled
+    }
+
+    QUOTATIONS {
+        uuid id PK
+        uuid business_id FK
+        uuid client_id FK "nullable, set null al borrar cliente"
+        text client_name
+        text client_phone
+        text title
+        text status
+        date valid_until
+        text currency
+        text public_token UK
+    }
+
+    QUOTATION_ITEMS {
+        uuid id PK
+        uuid quotation_id FK
+        smallint position
+        text description
+        numeric quantity
+        numeric unit_price
+    }
+
+    ORDERS {
+        uuid id PK
+        uuid business_id FK
+        uuid client_id FK "nullable, set null al borrar cliente"
+        text client_name
+        text client_phone
+        text title
+        text status
+        text currency
+        text public_token UK
+    }
+
+    ORDER_ITEMS {
+        uuid id PK
+        uuid order_id FK
+        smallint position
+        text description
+        numeric quantity
+        numeric unit_price
+    }
+
+    MEMBERSHIP_PLANS {
+        uuid id PK
+        uuid business_id FK
+        text name
+        text description
+        numeric price
+        integer duration_days
+        boolean is_active
+    }
+
+    MEMBERSHIPS {
+        uuid id PK
+        uuid business_id FK
+        uuid client_id FK "nullable, set null al borrar cliente"
+        uuid plan_id FK "nullable, set null al borrar plan"
+        text client_name
+        text client_phone
+        text plan_name
+        numeric price
+        text currency
+        date starts_on
+        date ends_on
+        text status "activa | cancelada"
+        text public_token UK
+    }
+
+    RENTAL_RESOURCES {
+        uuid id PK
+        uuid business_id FK
+        text name
+        text description
+        numeric price
+        boolean is_active
+    }
+
+    RENTAL_BOOKINGS {
+        uuid id PK
+        uuid business_id FK
+        uuid resource_id FK "nullable, set null al borrar recurso"
+        uuid client_id FK "nullable, set null al borrar cliente"
+        text resource_name
+        text client_name
+        text client_phone
+        timestamptz starts_at
+        timestamptz ends_at
+        text status "pendiente | confirmada | entregada | devuelta | cancelada"
+        numeric total
+        text currency
+        text public_token UK
+    }
+
+    GROUP_CLASSES {
+        uuid id PK
+        uuid business_id FK
+        text name
+        text description
+        text instructor
+        timestamptz starts_at
+        timestamptz ends_at
+        integer capacity
+        numeric price
+        text currency
+        boolean is_active
+    }
+
+    CLASS_ENROLLMENTS {
+        uuid id PK
+        uuid business_id FK
+        uuid class_id FK
+        uuid client_id FK "nullable, set null al borrar cliente"
+        text client_name
+        text client_phone
+        text status "inscrita | asistio | cancelada"
+        text public_token UK
+    }
 ```
+
+`businesses.industry` guarda el código de categoría del negocio. Los códigos
+actuales son `beauty`, `automotive`, `food`, `events`, `sports`,
+`home_services`, `professional`, `pets`, `rentals` y `other`. Los registros
+anteriores pueden conservar códigos como `barberia`, `salon_belleza`,
+`taller_mecanico`, `veterinaria`, `gimnasio`, `academia` o `fotografia`; la app
+los interpreta como categorías equivalentes sin reescribirlos al editar otros
+datos del negocio. La columna sigue siendo texto. Las recomendaciones iniciales
+se calculan a partir de esa categoría y no se guardan automáticamente.
+
+`business_features` conserva las preferencias de `appointments`, `orders`,
+`quotations`, `group_classes`, `rentals` y `memberships`. La migración no inserta
+ni modifica filas de negocios existentes. Si aún no hay configuración, la API
+mantiene la agenda como habilitada por compatibilidad y sugiere módulos según el
+rubro. Solo el dueño puede guardar cambios; los módulos nuevos están incluidos
+en los planes Gratis y Pro sin alterar sus precios.
+
+`quotations` y `quotation_items` almacenan cotizaciones y sus conceptos. Los
+estados permitidos son `borrador`, `enviada`, `aceptada`, `rechazada` y
+`cancelada`; solo los borradores se pueden editar. El teléfono y el nombre del
+cliente se guardan como instantánea y sobreviven a la eliminación de la ficha
+del cliente. La migración no modifica registros existentes. Solo se puede usar
+el módulo si el dueño lo habilita en las funciones del negocio.
+
+Cada cotización tiene un `public_token` opaco con el que el cliente abre
+`/q/{slug}/{token}` sin cuenta y acepta o rechaza la cotización cuando está
+`enviada` y vigente. La API pública vive en
+`/api/v1/public/{slug}/quotations/{token}` y se limita por IP.
+
+`orders` y `order_items` almacenan pedidos y sus conceptos, con la misma
+instantánea de cliente. Estados: `pendiente`, `confirmado`, `en_preparacion`,
+`listo`, `entregado` y `cancelado`; solo se editan `pendiente` y `confirmado`.
+El cliente sigue el pedido en `/p/{slug}/{token}` y puede cancelarlo mientras
+siga `pendiente` o `confirmado`. También requiere el módulo habilitado.
+
+`membership_plans` define los planes (precio y duración en días) y
+`memberships` guarda cada venta con instantánea de cliente y plan. La vigencia
+se calcula al venderla: `ends_on = starts_on + duration_days - 1`. Los estados
+son `activa` y `cancelada`; `active` indica si sigue vigente hoy en la zona
+horaria del negocio. El cliente consulta su vigencia en `/m/{slug}/{token}`.
+
+`rental_resources` guarda los recursos alquilables y `rental_bookings` cada
+reserva con instantánea de recurso y cliente. Estados: `pendiente`,
+`confirmada`, `entregada`, `devuelta` y `cancelada`; solo se editan `pendiente`
+y `confirmada`. El trigger de solapamiento impide alquilar el mismo recurso en
+horarios que se crucen. El cliente consulta y cancela su alquiler en
+`/a/{slug}/{token}` mientras siga `pendiente` o `confirmada`.
+
+`group_classes` guarda las clases programadas (fecha, cupo, precio e
+instructor) y `class_enrollments` las inscripciones con instantánea del cliente.
+Un trigger controla que no se supere el cupo y las canceladas liberan lugar.
+Estados de inscripción: `inscrita`, `asistio` y `cancelada`; el cliente consulta
+y cancela su inscripción en `/c/{slug}/{token}` mientras siga `inscrita`.
 
 ## Funciones auxiliares (SECURITY DEFINER)
 
@@ -187,10 +383,20 @@ Son `SECURITY DEFINER` para que las políticas puedan consultar
 | `appointments` | miembros | dueño y empleados | dueño y empleados | dueño y empleados |
 | `subscriptions` | miembros | ❌ (solo service role) | ❌ (solo service role) | ❌ |
 | `usage_counters` | miembros | ❌ (solo service role) | ❌ (solo service role) | ❌ |
+| `business_features` | miembros | ❌ (solo backend) | ❌ (solo backend) | ❌ |
+| `quotations` | miembros | ❌ (solo backend) | ❌ (solo backend) | ❌ |
+| `quotation_items` | miembros del negocio padre | ❌ (solo backend) | ❌ (solo backend) | ❌ |
+| `orders` | miembros | ❌ (solo backend) | ❌ (solo backend) | ❌ |
+| `order_items` | miembros del negocio padre | ❌ (solo backend) | ❌ (solo backend) | ❌ |
+| `membership_plans` | miembros | ❌ (solo backend) | ❌ (solo backend) | ❌ |
+| `memberships` | miembros | ❌ (solo backend) | ❌ (solo backend) | ❌ |
+| `rental_resources` | miembros | ❌ (solo backend) | ❌ (solo backend) | ❌ |
+| `rental_bookings` | miembros | ❌ (solo backend) | ❌ (solo backend) | ❌ |
+| `group_classes` | miembros | ❌ (solo backend) | ❌ (solo backend) | ❌ |
+| `class_enrollments` | miembros | ❌ (solo backend) | ❌ (solo backend) | ❌ |
 
-`subscriptions` y `usage_counters` son de solo lectura para la app: los escribe
-el backend con la `service_role` key al verificar compras de Play y al correr
-las tareas programadas.
+`subscriptions`, `usage_counters` y `business_features` son de solo lectura
+para la app. El backend valida rol y plan antes de guardar las preferencias.
 
 ## Triggers
 

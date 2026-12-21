@@ -14,7 +14,10 @@ import 'providers/business_providers.dart';
 
 /// Enlace público con el que los clientes reservan solos.
 class PublicLinkScreen extends ConsumerStatefulWidget {
-  const PublicLinkScreen({super.key});
+  const PublicLinkScreen({super.key, this.share});
+
+  /// Permite comprobar el contenido compartido en las pruebas.
+  final Future<void> Function(ShareParams params)? share;
 
   @override
   ConsumerState<PublicLinkScreen> createState() => _PublicLinkScreenState();
@@ -39,6 +42,50 @@ class _PublicLinkScreenState extends ConsumerState<PublicLinkScreen> {
       );
     } finally {
       if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _share(Business business, String link) async {
+    if (_saving) return;
+    final l10n = AppLocalizations.of(context);
+
+    if (!business.publicBookingEnabled) {
+      setState(() => _saving = true);
+      try {
+        final updated = await ref
+            .read(businessRepositoryProvider)
+            .setPublicBookingEnabled(businessId: business.id, enabled: true);
+        if (!updated.publicBookingEnabled) {
+          if (mounted) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(l10n.errorSave)));
+          }
+          return;
+        }
+        ref.invalidate(myBusinessesProvider);
+      } on PostgrestException {
+        if (mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.errorSave)));
+        }
+        return;
+      } finally {
+        if (mounted) setState(() => _saving = false);
+      }
+    }
+
+    if (!mounted) return;
+    final params = ShareParams(
+      subject: business.name,
+      text: l10n.publicLinkShareText(business.name, link),
+    );
+    final share = widget.share;
+    if (share != null) {
+      await share(params);
+    } else {
+      await SharePlus.instance.share(params);
     }
   }
 
@@ -84,7 +131,11 @@ class _PublicLinkScreenState extends ConsumerState<PublicLinkScreen> {
                 const Divider(height: 1),
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: _LinkBox(link: link, business: business),
+                  child: _LinkBox(
+                    link: link,
+                    isSaving: _saving,
+                    onShare: () => _share(business, link),
+                  ),
                 ),
               ],
             ),
@@ -178,10 +229,15 @@ class _OnlineQuotaCard extends ConsumerWidget {
 }
 
 class _LinkBox extends StatelessWidget {
-  const _LinkBox({required this.link, required this.business});
+  const _LinkBox({
+    required this.link,
+    required this.isSaving,
+    required this.onShare,
+  });
 
   final String link;
-  final Business business;
+  final bool isSaving;
+  final VoidCallback onShare;
 
   Future<void> _copy(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
@@ -189,16 +245,6 @@ class _LinkBox extends StatelessWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(l10n.publicLinkCopied)),
-    );
-  }
-
-  Future<void> _share(BuildContext context) async {
-    final l10n = AppLocalizations.of(context);
-    await SharePlus.instance.share(
-      ShareParams(
-        subject: business.name,
-        text: l10n.publicLinkShareText(business.name, link),
-      ),
     );
   }
 
@@ -242,7 +288,7 @@ class _LinkBox extends StatelessWidget {
           children: [
             Expanded(
               child: FilledButton.icon(
-                onPressed: () => _share(context),
+                onPressed: isSaving ? null : onShare,
                 icon: const Icon(Icons.share_outlined),
                 label: Text(l10n.publicLinkShare),
               ),

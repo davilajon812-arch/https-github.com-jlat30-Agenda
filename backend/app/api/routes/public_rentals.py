@@ -1,0 +1,57 @@
+"""API pública de alquileres: sin token, limitada por IP."""
+
+from __future__ import annotations
+
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from psycopg import Connection
+
+from app.core.db import get_connection
+from app.core.ratelimit import BOOKING_LIMITER, READ_LIMITER
+from app.schemas.public_rentals import PublicRentalBooking
+from app.services import public_rentals as rentals
+
+router = APIRouter(prefix="/public/{slug}/rentals", tags=["public"])
+
+ConnectionDep = Annotated[Connection[Any], Depends(get_connection)]
+
+
+def _client_key(request: Request, slug: str) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "")
+    ip = forwarded.split(",")[0].strip() if forwarded else ""
+    if not ip and request.client is not None:
+        ip = request.client.host
+    return f"{ip or 'desconocida'}:{slug}"
+
+
+def _throttle(limiter: Any, request: Request, slug: str) -> None:
+    if not limiter.allow(_client_key(request, slug)):
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Demasiados intentos. Espera un minuto y vuelve a probar.",
+        )
+
+
+@router.get(
+    "/{token}",
+    response_model=PublicRentalBooking,
+    summary="Consultar un alquiler público",
+)
+def get_public_rental(
+    slug: str, token: str, request: Request, conn: ConnectionDep
+) -> dict[str, Any]:
+    _throttle(READ_LIMITER, request, slug)
+    return rentals.fetch(conn, slug, token)
+
+
+@router.post(
+    "/{token}/cancel",
+    response_model=PublicRentalBooking,
+    summary="Cancelar un alquiler público",
+)
+def cancel_public_rental(
+    slug: str, token: str, request: Request, conn: ConnectionDep
+) -> dict[str, Any]:
+    _throttle(BOOKING_LIMITER, request, slug)
+    return rentals.cancel(conn, slug, token)

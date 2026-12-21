@@ -33,6 +33,14 @@ class SettingsScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/business'),
           ),
+        if (membership != null)
+          ListTile(
+            leading: const Icon(Icons.tune_outlined),
+            title: Text(l10n.businessFeaturesTitle),
+            subtitle: Text(l10n.businessFeaturesDescription),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/business/features'),
+          ),
         if (email != null)
           ListTile(
             leading: const Icon(Icons.person_outline),
@@ -52,6 +60,46 @@ class SettingsScreen extends ConsumerWidget {
           trailing: const Icon(Icons.chevron_right),
           onTap: () => context.push('/staff'),
         ),
+        if (membership != null)
+          ListTile(
+            leading: const Icon(Icons.request_quote_outlined),
+            title: Text(l10n.quotationsTitle),
+            subtitle: Text(l10n.quotationsSettingsHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/quotations'),
+          ),
+        if (membership != null)
+          ListTile(
+            leading: const Icon(Icons.receipt_long_outlined),
+            title: Text(l10n.ordersTitle),
+            subtitle: Text(l10n.ordersSettingsHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/orders'),
+          ),
+        if (membership != null)
+          ListTile(
+            leading: const Icon(Icons.workspace_premium_outlined),
+            title: Text(l10n.membershipsTitle),
+            subtitle: Text(l10n.membershipsSettingsHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/memberships'),
+          ),
+        if (membership != null)
+          ListTile(
+            leading: const Icon(Icons.meeting_room_outlined),
+            title: Text(l10n.rentalsTitle),
+            subtitle: Text(l10n.rentalsSettingsHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/rentals'),
+          ),
+        if (membership != null)
+          ListTile(
+            leading: const Icon(Icons.groups_outlined),
+            title: Text(l10n.classesTitle),
+            subtitle: Text(l10n.classesSettingsHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/classes'),
+          ),
         const Divider(),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
@@ -125,7 +173,10 @@ class SettingsScreen extends ConsumerWidget {
         ),
         const Divider(),
         ListTile(
-          leading: Icon(Icons.delete_forever, color: Theme.of(context).colorScheme.error),
+          leading: Icon(
+            Icons.delete_forever,
+            color: Theme.of(context).colorScheme.error,
+          ),
           title: Text(
             l10n.settingsDeleteAccount,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
@@ -167,10 +218,8 @@ class _LegalTile extends StatelessWidget {
       leading: Icon(icon),
       title: Text(label),
       trailing: const Icon(Icons.open_in_new, size: 18),
-      onTap: () => launchUrl(
-        Uri.parse(url),
-        mode: LaunchMode.externalApplication,
-      ),
+      onTap: () =>
+          launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
     );
   }
 }

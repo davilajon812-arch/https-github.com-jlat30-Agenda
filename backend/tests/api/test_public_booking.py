@@ -407,6 +407,18 @@ def test_la_pagina_publica_responde_html(client: TestClient, seeded: str) -> Non
     assert "Confirmar cita" in response.text
 
 
+def test_la_pagina_reconoce_los_codigos_de_categoria_actuales(
+    client: TestClient, seeded: str
+) -> None:
+    page = client.get(f"/r/{SLUG}").text
+
+    assert 'beauty: "Belleza y cuidado personal"' in page
+    assert 'automotive: "Automotriz"' in page
+    assert 'food: "Gastronomía"' in page
+    assert 'home_services: "Servicios para el hogar"' in page
+    assert 'rentals: "Alquileres"' in page
+
+
 def test_la_pagina_trae_tarjeta_para_compartir(client: TestClient, seeded: str) -> None:
     """Sin Open Graph, el enlace se ve como texto pelado en WhatsApp."""
     _enable(seeded)

@@ -14,6 +14,11 @@ from tests.rls.conftest import (
     BUSINESS_B,
     CLIENT_A,
     CLIENT_B,
+    ENROLLMENT_A,
+    MEMBERSHIP_A,
+    ORDER_A,
+    QUOTATION_A,
+    RENTAL_BOOKING_A,
     SCHEDULE_A,
     SERVICE_A,
     STAFF_A,
@@ -101,6 +106,237 @@ def test_no_se_pueden_leer_los_contadores_de_otro_negocio(seeded_db) -> None:
         ).fetchall()
 
     assert rows == []
+
+
+def test_las_funciones_estan_aisladas_por_negocio(seeded_db) -> None:
+    conn, _ = seeded_db
+    conn.execute(
+        """
+        insert into public.business_features (business_id, feature_code, enabled)
+        values (%s, 'orders', true), (%s, 'rentals', true)
+        """,
+        (BUSINESS_A, BUSINESS_B),
+    )
+
+    with act_as(conn, USER_A):
+        rows = conn.execute(
+            "select business_id, feature_code from public.business_features"
+        ).fetchall()
+        other_business = conn.execute(
+            "select business_id from public.business_features where business_id = %s",
+            (BUSINESS_B,),
+        ).fetchall()
+
+    assert rows == [(uuid.UUID(BUSINESS_A), "orders")]
+    assert other_business == []
+
+
+def test_usuario_autenticado_no_puede_escribir_funciones_directamente(seeded_db) -> None:
+    conn, _ = seeded_db
+
+    with act_as(conn, USER_A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            conn.execute(
+                """
+                insert into public.business_features (business_id, feature_code, enabled)
+                values (%s, 'orders', true)
+                """,
+                (BUSINESS_A,),
+            )
+
+
+def test_cotizaciones_y_conceptos_estan_aislados_por_negocio(seeded_db) -> None:
+    conn, _ = seeded_db
+
+    with act_as(conn, USER_A):
+        quotations = conn.execute(
+            "select id from public.quotations order by id"
+        ).fetchall()
+        items = conn.execute(
+            """
+            select i.quotation_id
+            from public.quotation_items i
+            order by i.quotation_id
+            """
+        ).fetchall()
+
+    assert quotations == [(uuid.UUID(QUOTATION_A),)]
+    assert items == [(uuid.UUID(QUOTATION_A),)]
+
+
+def test_usuario_autenticado_no_puede_escribir_cotizaciones_directamente(
+    seeded_db,
+) -> None:
+    conn, _ = seeded_db
+
+    with act_as(conn, USER_A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            conn.execute(
+                """
+                insert into public.quotations (
+                    business_id, client_name, client_phone, title, currency
+                )
+                values (%s, 'Cliente', '50588880000', 'Nueva', 'NIO')
+                """,
+                (BUSINESS_A,),
+            )
+
+
+def test_no_se_puede_asignar_cliente_de_otro_negocio_a_cotizacion(
+    seeded_db,
+) -> None:
+    conn, _ = seeded_db
+
+    with pytest.raises(psycopg.errors.ForeignKeyViolation):
+        conn.execute(
+            """
+            insert into public.quotations (
+                business_id, client_id, client_name, client_phone, title, currency
+            )
+            values (
+                %s, %s, 'Cliente B', '50588880001', 'Cruce inválido', 'NIO'
+            )
+            """,
+            (BUSINESS_A, CLIENT_B),
+        )
+
+
+def test_pedidos_y_conceptos_estan_aislados_por_negocio(seeded_db) -> None:
+    conn, _ = seeded_db
+
+    with act_as(conn, USER_A):
+        orders = conn.execute(
+            "select id from public.orders order by id"
+        ).fetchall()
+        items = conn.execute(
+            "select order_id from public.order_items order by order_id"
+        ).fetchall()
+
+    assert orders == [(uuid.UUID(ORDER_A),)]
+    assert items == [(uuid.UUID(ORDER_A),)]
+
+
+def test_usuario_autenticado_no_puede_escribir_pedidos_directamente(
+    seeded_db,
+) -> None:
+    conn, _ = seeded_db
+
+    with act_as(conn, USER_A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            conn.execute(
+                """
+                insert into public.orders (
+                    business_id, client_name, client_phone, title, currency
+                )
+                values (%s, 'Cliente', '50588880000', 'Nuevo', 'NIO')
+                """,
+                (BUSINESS_A,),
+            )
+
+
+def test_membresias_y_planes_estan_aislados_por_negocio(seeded_db) -> None:
+    conn, _ = seeded_db
+
+    with act_as(conn, USER_A):
+        memberships = conn.execute(
+            "select id from public.memberships order by id"
+        ).fetchall()
+        plans = conn.execute(
+            "select name from public.membership_plans order by name"
+        ).fetchall()
+
+    assert memberships == [(uuid.UUID(MEMBERSHIP_A),)]
+    assert plans == [("Plan mensual A",)]
+
+
+def test_usuario_autenticado_no_puede_escribir_membresias_directamente(
+    seeded_db,
+) -> None:
+    conn, _ = seeded_db
+
+    with act_as(conn, USER_A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            conn.execute(
+                """
+                insert into public.memberships (
+                    business_id, client_name, client_phone, plan_name,
+                    currency, starts_on, ends_on
+                )
+                values (%s, 'Cliente', '50588880000', 'Plan', 'NIO',
+                        current_date, current_date + 29)
+                """,
+                (BUSINESS_A,),
+            )
+
+
+def test_alquileres_y_recursos_estan_aislados_por_negocio(seeded_db) -> None:
+    conn, _ = seeded_db
+
+    with act_as(conn, USER_A):
+        bookings = conn.execute(
+            "select id from public.rental_bookings order by id"
+        ).fetchall()
+        resources = conn.execute(
+            "select name from public.rental_resources order by name"
+        ).fetchall()
+
+    assert bookings == [(uuid.UUID(RENTAL_BOOKING_A),)]
+    assert resources == [("Cancha A",)]
+
+
+def test_usuario_autenticado_no_puede_escribir_alquileres_directamente(
+    seeded_db,
+) -> None:
+    conn, _ = seeded_db
+
+    with act_as(conn, USER_A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            conn.execute(
+                """
+                insert into public.rental_bookings (
+                    business_id, resource_name, client_name, client_phone,
+                    starts_at, ends_at, currency
+                )
+                values (%s, 'Cancha', 'Cliente', '50588880000',
+                        now() + interval '5 days', now() + interval '5 days 1 hour',
+                        'NIO')
+                """,
+                (BUSINESS_A,),
+            )
+
+
+def test_clases_e_inscripciones_estan_aisladas_por_negocio(seeded_db) -> None:
+    conn, _ = seeded_db
+
+    with act_as(conn, USER_A):
+        classes = conn.execute(
+            "select name from public.group_classes order by name"
+        ).fetchall()
+        enrollments = conn.execute(
+            "select id from public.class_enrollments order by id"
+        ).fetchall()
+
+    assert classes == [("Yoga A",)]
+    assert enrollments == [(uuid.UUID(ENROLLMENT_A),)]
+
+
+def test_usuario_autenticado_no_puede_escribir_inscripciones_directamente(
+    seeded_db,
+) -> None:
+    conn, _ = seeded_db
+
+    with act_as(conn, USER_A):
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            conn.execute(
+                """
+                insert into public.class_enrollments (
+                    business_id, class_id, client_name, client_phone
+                )
+                select business_id, id, 'Cliente', '50588880000'
+                from public.group_classes
+                limit 1
+                """
+            )
 
 
 def test_el_dueno_ve_las_suscripciones_de_su_negocio(seeded_db) -> None:

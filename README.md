@@ -28,7 +28,8 @@ render.yaml  Blueprint de Render para el backend
 | 1 | Modelo de datos, RLS, auth y onboarding del negocio | ✅ |
 | 2 | Núcleo de la agenda (servicios, clientes, citas) | ✅ |
 | 3 | Suscripciones con Google Play Billing | ✅ |
-| 4 | Link de reserva público | ⏳ |
+| 4 | Link de reserva público | ✅ |
+| 5 | Funciones por negocio y módulos (cotizaciones, pedidos, membresías, alquileres, clases grupales) | ✅ |
 
 ## Requisitos
 
@@ -88,6 +89,12 @@ La validación de choques de horario vive en dos capas: el backend responde 409
 y un trigger de Postgres (`validate_appointment_no_overlap`) lo impide incluso si
 la app escribe directo por Supabase.
 
+Módulos de la Fase 5 (activables por negocio en **Ajustes → Funciones del
+negocio**, incluidos en Gratis y Pro): cotizaciones, pedidos, membresías,
+alquileres y clases grupales, cada uno con su enlace público para el cliente.
+Detalle de endpoints, migraciones y pantallas:
+[docs/phase-05-report.md](docs/phase-05-report.md).
+
 Pruebas:
 
 ```powershell
@@ -103,7 +110,7 @@ aplicadas y limpiando los datos de prueba al final).
 
 1. Crea el proyecto en Supabase.
 2. Aplica las migraciones de [backend/supabase/migrations](backend/supabase/migrations)
-   en orden (`0001` … `0005`).
+   en orden (desde `0001` hasta la última).
 3. Copia `SUPABASE_URL`, `SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY` a
    `backend/.env` y a las variables de Render.
 

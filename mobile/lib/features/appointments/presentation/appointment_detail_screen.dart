@@ -8,8 +8,10 @@ import '../../../core/providers/app_providers.dart';
 import '../../../core/utils/whatsapp_launcher.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../business/domain/business.dart';
 import '../../business/presentation/providers/business_providers.dart';
 import '../domain/appointment.dart';
+import './appointment_whatsapp_message.dart';
 import './providers/agenda_providers.dart';
 import 'widgets/payment_section.dart';
 import 'widgets/status_chip.dart';
@@ -59,38 +61,70 @@ class _AppointmentBody extends ConsumerWidget {
       ref.invalidate(agendaProvider);
       ref.invalidate(clientVisitsProvider);
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.appointmentUpdated)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.appointmentUpdated)));
     } on PostgrestException {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.errorSave)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.errorSave)));
     }
   }
 
   Future<void> _openWhatsApp(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
-    final businessName =
-        ref.read(activeBusinessProvider)?.business.name ?? l10n.appTitle;
+    final business = ref.read(activeBusinessProvider)?.business;
+    final businessName = business?.name ?? l10n.appTitle;
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final when = DateFormat("EEE d MMM 'a las' HH:mm", locale)
-        .format(appointment.startsAt);
+    final when = DateFormat(
+      "EEE d MMM 'a las' HH:mm",
+      locale,
+    ).format(appointment.startsAt);
 
-    final message = 'Hola ${appointment.clientName ?? ''}, te recordamos tu cita '
-        '${appointment.serviceName != null ? 'de ${appointment.serviceName} ' : ''}'
-        'el $when en $businessName. ¡Te esperamos!';
+    final publicLinkLine = business == null || business.slug.isEmpty
+        ? null
+        : await _ensurePublicLink(ref, l10n, business);
+
+    final message = appointmentWhatsAppMessage(
+      clientName: appointment.clientName ?? '',
+      serviceName: appointment.serviceName,
+      whenLabel: when,
+      businessName: businessName,
+      publicLinkLine: publicLinkLine,
+    );
 
     final opened = await openWhatsApp(
       phone: appointment.whatsappNumber,
       message: message,
     );
     if (!opened && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.errorGeneric)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
     }
+  }
+
+  /// Enciende las reservas en línea si hace falta y devuelve la línea con el
+  /// enlace; si no se puede activar, devuelve null para no enviar un enlace roto.
+  Future<String?> _ensurePublicLink(
+    WidgetRef ref,
+    AppLocalizations l10n,
+    Business business,
+  ) async {
+    if (!business.publicBookingEnabled) {
+      try {
+        final updated = await ref
+            .read(businessRepositoryProvider)
+            .setPublicBookingEnabled(businessId: business.id, enabled: true);
+        if (!updated.publicBookingEnabled) return null;
+        ref.invalidate(myBusinessesProvider);
+      } on PostgrestException {
+        return null;
+      }
+    }
+    final link = '${ref.read(appConfigProvider).publicBase}/r/${business.slug}';
+    return l10n.publicLinkShareText(business.name, link);
   }
 
   @override
@@ -123,8 +157,10 @@ class _AppointmentBody extends ConsumerWidget {
                 _DetailRow(
                   icon: Icons.event,
                   label: l10n.appointmentWhen,
-                  value: DateFormat('EEEE d MMM, HH:mm', locale)
-                      .format(appointment.startsAt),
+                  value: DateFormat(
+                    'EEEE d MMM, HH:mm',
+                    locale,
+                  ).format(appointment.startsAt),
                 ),
                 if (appointment.serviceName != null)
                   _DetailRow(
@@ -176,8 +212,7 @@ class _AppointmentBody extends ConsumerWidget {
           _ActionTile(
             icon: Icons.check_circle_outline,
             label: l10n.appointmentConfirm,
-            onTap: () =>
-                _setStatus(context, ref, AppointmentStatus.confirmada),
+            onTap: () => _setStatus(context, ref, AppointmentStatus.confirmada),
           ),
         if (appointment.status == AppointmentStatus.confirmada)
           _ActionTile(

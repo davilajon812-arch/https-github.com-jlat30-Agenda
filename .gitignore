@@ -17,6 +17,7 @@ desktop.ini
 # Editores
 .idea/
 .vscode/
+~$*
 
 # Logs
 *.log

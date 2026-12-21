@@ -193,6 +193,42 @@ def clean_db(seeded: str) -> Iterator[None]:
 def _reset(postgres_uri: str) -> None:
     with psycopg.connect(postgres_uri, autocommit=True) as conn:
         conn.execute("delete from public.appointments")
+        conn.execute(
+            "delete from public.quotations where business_id = %s",
+            (BUSINESS_ID,),
+        )
+        conn.execute(
+            "delete from public.orders where business_id = %s",
+            (BUSINESS_ID,),
+        )
+        conn.execute(
+            "delete from public.memberships where business_id = %s",
+            (BUSINESS_ID,),
+        )
+        conn.execute(
+            "delete from public.membership_plans where business_id = %s",
+            (BUSINESS_ID,),
+        )
+        conn.execute(
+            "delete from public.rental_bookings where business_id = %s",
+            (BUSINESS_ID,),
+        )
+        conn.execute(
+            "delete from public.rental_resources where business_id = %s",
+            (BUSINESS_ID,),
+        )
+        conn.execute(
+            "delete from public.class_enrollments where business_id = %s",
+            (BUSINESS_ID,),
+        )
+        conn.execute(
+            "delete from public.group_classes where business_id = %s",
+            (BUSINESS_ID,),
+        )
+        conn.execute(
+            "delete from public.business_features where business_id = %s",
+            (BUSINESS_ID,),
+        )
         conn.execute("delete from public.staff_blocks")
         conn.execute("delete from public.billing_events")
         conn.execute(

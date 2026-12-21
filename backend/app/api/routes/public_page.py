@@ -280,7 +280,11 @@ const INDUSTRIES = {
   barberia: "Barbería", salon_belleza: "Salón de belleza",
   taller_mecanico: "Taller mecánico", veterinaria: "Veterinaria",
   gimnasio: "Gimnasio", academia: "Academia", fotografia: "Fotografía",
-  otro: "Servicios",
+  beauty: "Belleza y cuidado personal", automotive: "Automotriz",
+  food: "Gastronomía", events: "Decoración y eventos",
+  sports: "Deporte y entretenimiento", home_services: "Servicios para el hogar",
+  professional: "Servicios profesionales", pets: "Mascotas",
+  rentals: "Alquileres", other: "Otros", otro: "Servicios",
 };
 const WEEKDAYS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 

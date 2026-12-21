@@ -48,6 +48,22 @@ SERVICE_A = "51111111-1111-1111-1111-111111111111"
 APPOINTMENT_A = "a1111111-1111-1111-1111-111111111111"
 SUBSCRIPTION_A = "b1111111-1111-1111-1111-111111111111"
 USAGE_A = "d1111111-1111-1111-1111-111111111111"
+QUOTATION_A = "e1111111-1111-1111-1111-111111111111"
+QUOTATION_B = "e2222222-2222-2222-2222-222222222222"
+ORDER_A = "f1111111-1111-1111-1111-111111111111"
+ORDER_B = "f2222222-2222-2222-2222-222222222222"
+MEMBERSHIP_PLAN_A = "a1111111-2222-1111-1111-111111111111"
+MEMBERSHIP_PLAN_B = "a2222222-2222-2222-2222-222222222222"
+MEMBERSHIP_A = "b1111111-3333-1111-1111-111111111111"
+MEMBERSHIP_B = "b2222222-3333-2222-2222-222222222222"
+RENTAL_RESOURCE_A = "c1111111-4444-1111-1111-111111111111"
+RENTAL_RESOURCE_B = "c2222222-4444-2222-2222-222222222222"
+RENTAL_BOOKING_A = "d1111111-4444-1111-1111-111111111111"
+RENTAL_BOOKING_B = "d2222222-4444-2222-2222-222222222222"
+CLASS_A = "e1111111-5555-1111-1111-111111111111"
+CLASS_B = "e2222222-5555-2222-2222-222222222222"
+ENROLLMENT_A = "f1111111-5555-1111-1111-111111111111"
+ENROLLMENT_B = "f2222222-5555-2222-2222-222222222222"
 
 
 
@@ -75,6 +91,38 @@ def _cleanup(conn: psycopg.Connection[Any]) -> None:
     # Orden explícito para respetar las claves foráneas con ON DELETE RESTRICT.
     conn.execute(
         "delete from public.appointments where business_id in (%s, %s)",
+        (BUSINESS_A, BUSINESS_B),
+    )
+    conn.execute(
+        "delete from public.quotations where business_id in (%s, %s)",
+        (BUSINESS_A, BUSINESS_B),
+    )
+    conn.execute(
+        "delete from public.orders where business_id in (%s, %s)",
+        (BUSINESS_A, BUSINESS_B),
+    )
+    conn.execute(
+        "delete from public.memberships where business_id in (%s, %s)",
+        (BUSINESS_A, BUSINESS_B),
+    )
+    conn.execute(
+        "delete from public.membership_plans where business_id in (%s, %s)",
+        (BUSINESS_A, BUSINESS_B),
+    )
+    conn.execute(
+        "delete from public.rental_bookings where business_id in (%s, %s)",
+        (BUSINESS_A, BUSINESS_B),
+    )
+    conn.execute(
+        "delete from public.rental_resources where business_id in (%s, %s)",
+        (BUSINESS_A, BUSINESS_B),
+    )
+    conn.execute(
+        "delete from public.class_enrollments where business_id in (%s, %s)",
+        (BUSINESS_A, BUSINESS_B),
+    )
+    conn.execute(
+        "delete from public.group_classes where business_id in (%s, %s)",
         (BUSINESS_A, BUSINESS_B),
     )
     conn.execute(
@@ -165,6 +213,176 @@ def _seed(conn: psycopg.Connection[Any]) -> None:
                (%s, %s, 'Cliente B', '50588880001')
         """,
         (CLIENT_A, BUSINESS_A, CLIENT_B, BUSINESS_B),
+    )
+
+    conn.execute(
+        """
+        insert into public.quotations (
+            id, business_id, client_id, client_name, client_phone,
+            title, currency
+        )
+        values
+            (%s, %s, %s, 'Cliente A', '50588880000', 'Cotización A', 'NIO'),
+            (%s, %s, %s, 'Cliente B', '50588880001', 'Cotización B', 'NIO')
+        """,
+        (
+            QUOTATION_A,
+            BUSINESS_A,
+            CLIENT_A,
+            QUOTATION_B,
+            BUSINESS_B,
+            CLIENT_B,
+        ),
+    )
+    conn.execute(
+        """
+        insert into public.quotation_items
+            (quotation_id, position, description, quantity, unit_price)
+        values
+            (%s, 0, 'Concepto A', 1, 100),
+            (%s, 0, 'Concepto B', 1, 200)
+        """,
+        (QUOTATION_A, QUOTATION_B),
+    )
+
+    conn.execute(
+        """
+        insert into public.orders (
+            id, business_id, client_id, client_name, client_phone,
+            title, currency
+        )
+        values
+            (%s, %s, %s, 'Cliente A', '50588880000', 'Pedido A', 'NIO'),
+            (%s, %s, %s, 'Cliente B', '50588880001', 'Pedido B', 'NIO')
+        """,
+        (ORDER_A, BUSINESS_A, CLIENT_A, ORDER_B, BUSINESS_B, CLIENT_B),
+    )
+    conn.execute(
+        """
+        insert into public.order_items
+            (order_id, position, description, quantity, unit_price)
+        values
+            (%s, 0, 'Plato A', 1, 100),
+            (%s, 0, 'Plato B', 1, 200)
+        """,
+        (ORDER_A, ORDER_B),
+    )
+
+    conn.execute(
+        """
+        insert into public.membership_plans (
+            id, business_id, name, price, duration_days
+        )
+        values
+            (%s, %s, 'Plan mensual A', 500, 30),
+            (%s, %s, 'Plan mensual B', 600, 30)
+        """,
+        (
+            MEMBERSHIP_PLAN_A,
+            BUSINESS_A,
+            MEMBERSHIP_PLAN_B,
+            BUSINESS_B,
+        ),
+    )
+    conn.execute(
+        """
+        insert into public.memberships (
+            id, business_id, client_id, client_name, client_phone,
+            plan_id, plan_name, price, currency, starts_on, ends_on
+        )
+        values
+            (%s, %s, %s, 'Cliente A', '50588880000', %s, 'Plan mensual A',
+             500, 'NIO', current_date, current_date + 29),
+            (%s, %s, %s, 'Cliente B', '50588880001', %s, 'Plan mensual B',
+             600, 'NIO', current_date, current_date + 29)
+        """,
+        (
+            MEMBERSHIP_A,
+            BUSINESS_A,
+            CLIENT_A,
+            MEMBERSHIP_PLAN_A,
+            MEMBERSHIP_B,
+            BUSINESS_B,
+            CLIENT_B,
+            MEMBERSHIP_PLAN_B,
+        ),
+    )
+
+    conn.execute(
+        """
+        insert into public.rental_resources (
+            id, business_id, name, price
+        )
+        values
+            (%s, %s, 'Cancha A', 300),
+            (%s, %s, 'Cancha B', 400)
+        """,
+        (
+            RENTAL_RESOURCE_A,
+            BUSINESS_A,
+            RENTAL_RESOURCE_B,
+            BUSINESS_B,
+        ),
+    )
+    conn.execute(
+        """
+        insert into public.rental_bookings (
+            id, business_id, resource_id, resource_name, client_id,
+            client_name, client_phone, starts_at, ends_at, total, currency
+        )
+        values
+            (%s, %s, %s, 'Cancha A', %s, 'Cliente A', '50588880000',
+             now() + interval '2 days', now() + interval '2 days 1 hour',
+             300, 'NIO'),
+            (%s, %s, %s, 'Cancha B', %s, 'Cliente B', '50588880001',
+             now() + interval '2 days', now() + interval '2 days 1 hour',
+             400, 'NIO')
+        """,
+        (
+            RENTAL_BOOKING_A,
+            BUSINESS_A,
+            RENTAL_RESOURCE_A,
+            CLIENT_A,
+            RENTAL_BOOKING_B,
+            BUSINESS_B,
+            RENTAL_RESOURCE_B,
+            CLIENT_B,
+        ),
+    )
+
+    conn.execute(
+        """
+        insert into public.group_classes (
+            id, business_id, name, instructor, starts_at, ends_at,
+            capacity, price, currency
+        )
+        values
+            (%s, %s, 'Yoga A', 'Ana', now() + interval '3 days',
+             now() + interval '3 days 1 hour', 10, 200, 'NIO'),
+            (%s, %s, 'Yoga B', 'Beto', now() + interval '3 days',
+             now() + interval '3 days 1 hour', 10, 200, 'NIO')
+        """,
+        (CLASS_A, BUSINESS_A, CLASS_B, BUSINESS_B),
+    )
+    conn.execute(
+        """
+        insert into public.class_enrollments (
+            id, business_id, class_id, client_id, client_name, client_phone
+        )
+        values
+            (%s, %s, %s, %s, 'Cliente A', '50588880000'),
+            (%s, %s, %s, %s, 'Cliente B', '50588880001')
+        """,
+        (
+            ENROLLMENT_A,
+            BUSINESS_A,
+            CLASS_A,
+            CLIENT_A,
+            ENROLLMENT_B,
+            BUSINESS_B,
+            CLASS_B,
+            CLIENT_B,
+        ),
     )
 
     conn.execute(

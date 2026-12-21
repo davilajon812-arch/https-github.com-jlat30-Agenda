@@ -19,7 +19,7 @@ class BusinessDraft {
   final String name;
   final String? phone;
   final String? address;
-  final String industry;
+  final String? industry;
   final String countryCode;
   final String currency;
   final String timezone;
@@ -45,7 +45,8 @@ class BusinessFormFieldsState extends State<BusinessFormFields> {
   late final TextEditingController _phoneController;
   late final TextEditingController _addressController;
 
-  late String _industry;
+  String? _industry;
+  bool _industryChanged = false;
   late String _countryCode;
   late String _currency;
   late String _timezone;
@@ -57,7 +58,8 @@ class BusinessFormFieldsState extends State<BusinessFormFields> {
     _nameController = TextEditingController(text: initial?.name ?? '');
     _phoneController = TextEditingController(text: initial?.phone ?? '');
     _addressController = TextEditingController(text: initial?.address ?? '');
-    _industry = initial?.industry ?? 'barberia';
+    _industry =
+        initial == null ? null : industryCategoryFor(initial.industry);
     _countryCode = initial?.countryCode ?? 'NI';
     _currency = initial?.currency ?? 'NIO';
     _timezone = initial?.timezone ?? 'America/Managua';
@@ -74,11 +76,19 @@ class BusinessFormFieldsState extends State<BusinessFormFields> {
   /// Devuelve los datos si el formulario es válido; si no, `null`.
   BusinessDraft? validate() {
     if (!(_formKey.currentState?.validate() ?? false)) return null;
+    final selectedIndustry = _industry;
+    if (selectedIndustry == null) return null;
+
     return BusinessDraft(
       name: _nameController.text.trim(),
       phone: _phoneController.text.trim(),
       address: _addressController.text.trim(),
-      industry: _industry,
+      industry: industryCodeForSave(
+        selectedCategory: selectedIndustry,
+        originalCode: widget.initial?.industry,
+        selectionChanged: _industryChanged,
+        isEditing: widget.initial != null,
+      ),
       countryCode: _countryCode,
       currency: _currency,
       timezone: _timezone,
@@ -145,6 +155,8 @@ class BusinessFormFieldsState extends State<BusinessFormFields> {
               labelText: l10n.onboardingIndustry,
               prefixIcon: const Icon(Icons.category_outlined),
             ),
+            validator: (value) =>
+                value == null ? l10n.validationRequired : null,
             items: industries
                 .map(
                   (option) => DropdownMenuItem(
@@ -153,7 +165,10 @@ class BusinessFormFieldsState extends State<BusinessFormFields> {
                   ),
                 )
                 .toList(),
-            onChanged: (value) => setState(() => _industry = value ?? 'otro'),
+            onChanged: (value) => setState(() {
+              _industry = value ?? 'otro';
+              _industryChanged = true;
+            }),
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<String>(

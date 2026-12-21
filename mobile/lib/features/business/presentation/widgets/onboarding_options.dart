@@ -9,24 +9,62 @@ class IndustryOption {
 }
 
 const industries = <IndustryOption>[
-  IndustryOption('barberia', _barberia),
-  IndustryOption('salon_belleza', _salon),
-  IndustryOption('taller_mecanico', _taller),
-  IndustryOption('veterinaria', _veterinaria),
-  IndustryOption('gimnasio', _gimnasio),
-  IndustryOption('academia', _academia),
-  IndustryOption('fotografia', _fotografia),
-  IndustryOption('otro', _otro),
+  IndustryOption('beauty', _beauty),
+  IndustryOption('automotive', _automotive),
+  IndustryOption('food', _food),
+  IndustryOption('events', _events),
+  IndustryOption('sports', _sports),
+  IndustryOption('home_services', _homeServices),
+  IndustryOption('professional', _professional),
+  IndustryOption('pets', _pets),
+  IndustryOption('rentals', _rentals),
+  IndustryOption('other', _other),
 ];
 
-String _barberia(AppLocalizations l10n) => l10n.industryBarberia;
-String _salon(AppLocalizations l10n) => l10n.industrySalon;
-String _taller(AppLocalizations l10n) => l10n.industryTaller;
-String _veterinaria(AppLocalizations l10n) => l10n.industryVeterinaria;
-String _gimnasio(AppLocalizations l10n) => l10n.industryGimnasio;
-String _academia(AppLocalizations l10n) => l10n.industryAcademia;
-String _fotografia(AppLocalizations l10n) => l10n.industryFotografia;
-String _otro(AppLocalizations l10n) => l10n.industryOtro;
+String _beauty(AppLocalizations l10n) => l10n.industryBeauty;
+String _automotive(AppLocalizations l10n) => l10n.industryAutomotive;
+String _food(AppLocalizations l10n) => l10n.industryFood;
+String _events(AppLocalizations l10n) => l10n.industryEvents;
+String _sports(AppLocalizations l10n) => l10n.industrySports;
+String _homeServices(AppLocalizations l10n) => l10n.industryHomeServices;
+String _professional(AppLocalizations l10n) => l10n.industryProfessional;
+String _pets(AppLocalizations l10n) => l10n.industryPets;
+String _rentals(AppLocalizations l10n) => l10n.industryRentals;
+String _other(AppLocalizations l10n) => l10n.industryOther;
+
+String industryCategoryFor(String? code) {
+  switch (code) {
+    case 'barberia':
+    case 'salon_belleza':
+      return 'beauty';
+    case 'taller_mecanico':
+      return 'automotive';
+    case 'veterinaria':
+      return 'pets';
+    case 'gimnasio':
+    case 'academia':
+      return 'sports';
+    case 'fotografia':
+      return 'professional';
+    case 'otro':
+      return 'other';
+  }
+
+  if (code != null && industries.any((option) => option.code == code)) {
+    return code;
+  }
+  return 'other';
+}
+
+String? industryCodeForSave({
+  required String selectedCategory,
+  required String? originalCode,
+  required bool selectionChanged,
+  required bool isEditing,
+}) {
+  if (isEditing && !selectionChanged) return originalCode;
+  return selectedCategory;
+}
 
 /// País con sus valores por defecto de moneda y zona horaria.
 class CountryOption {

@@ -98,7 +98,9 @@ def _month_bounds(now: datetime) -> tuple[datetime, datetime]:
     return start, end
 
 
-def _load_subscription(conn: Connection[Any], business_id: str) -> SubscriptionSnapshot:
+def load_subscription(
+    conn: Connection[Any], business_id: str
+) -> SubscriptionSnapshot:
     row = conn.execute(
         """
         select plan, status, source, current_period_end, auto_renewing,
@@ -124,6 +126,15 @@ def _load_subscription(conn: Connection[Any], business_id: str) -> SubscriptionS
         grace_until=row["grace_until"],
         latest_event_type=row["latest_event_type"],
     )
+
+
+def effective_plan(
+    conn: Connection[Any], subscription: SubscriptionSnapshot
+) -> PlanLimit:
+    """Plan que realmente aplica, sin consultar ni modificar contadores."""
+    if grants_paid_plan(subscription):
+        return get_plan(conn, subscription.plan)
+    return get_plan(conn, "free")
 
 
 def _sync_usage_counter(
@@ -171,12 +182,8 @@ def load_entitlements(conn: Connection[Any], business_id: str | None) -> Entitle
             upgrade_to=None,
         )
 
-    subscription = _load_subscription(conn, business_id)
-
-    if grants_paid_plan(subscription):
-        plan = get_plan(conn, subscription.plan)
-    else:
-        plan = get_plan(conn, "free")
+    subscription = load_subscription(conn, business_id)
+    plan = effective_plan(conn, subscription)
 
     staff_row = conn.execute(
         "select count(*) as total from public.staff_members "

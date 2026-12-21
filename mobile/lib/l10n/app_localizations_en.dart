@@ -172,6 +172,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get industryOtro => 'Other';
 
   @override
+  String get industryBeauty => 'Beauty and personal care';
+
+  @override
+  String get industryAutomotive => 'Automotive';
+
+  @override
+  String get industryFood => 'Food and dining';
+
+  @override
+  String get industryEvents => 'Decor and events';
+
+  @override
+  String get industrySports => 'Sports and entertainment';
+
+  @override
+  String get industryHomeServices => 'Home services';
+
+  @override
+  String get industryProfessional => 'Professional services';
+
+  @override
+  String get industryPets => 'Pets';
+
+  @override
+  String get industryRentals => 'Rentals';
+
+  @override
+  String get industryOther => 'Other';
+
+  @override
   String get navAppointments => 'Schedule';
 
   @override
@@ -215,6 +245,654 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsBusiness => 'Business';
+
+  @override
+  String get businessFeaturesTitle => 'Business features';
+
+  @override
+  String get businessFeaturesDescription =>
+      'Choose the modules that fit your business.';
+
+  @override
+  String get businessFeaturesInitialHint =>
+      'Your current appointment schedule stays enabled. Apply the industry suggestions and save when ready.';
+
+  @override
+  String get businessFeaturesOwnerOnly =>
+      'Only the business owner can change these settings.';
+
+  @override
+  String get businessFeaturesUseRecommendations => 'Use industry suggestions';
+
+  @override
+  String get businessFeaturesSave => 'Save settings';
+
+  @override
+  String get businessFeaturesSaved => 'Settings saved.';
+
+  @override
+  String get businessFeatureAppointments => 'Appointment schedule';
+
+  @override
+  String get businessFeatureOrders => 'Orders';
+
+  @override
+  String get businessFeatureQuotations => 'Quotations';
+
+  @override
+  String get businessFeatureGroupClasses => 'Group classes';
+
+  @override
+  String get businessFeatureRentals => 'Rentals';
+
+  @override
+  String get businessFeatureMemberships => 'Memberships';
+
+  @override
+  String get businessFeatureCore => 'Core Citurno feature';
+
+  @override
+  String get businessFeatureNotIncluded => 'Not included in the current plan';
+
+  @override
+  String get businessFeatureReady => 'Available';
+
+  @override
+  String get businessFeatureComingSoon =>
+      'Preference saved; module is being implemented';
+
+  @override
+  String get businessFeatureRecommended => 'Recommended for this industry';
+
+  @override
+  String get quotationsTitle => 'Quotes';
+
+  @override
+  String get quotationsSettingsHint => 'Create and share quotes';
+
+  @override
+  String get quotationModuleDisabled =>
+      'Enable Quotes in business features to get started.';
+
+  @override
+  String get quotationsEmpty => 'You haven\'t created any quotes yet.';
+
+  @override
+  String get quotationNew => 'New quote';
+
+  @override
+  String get quotationEditTitle => 'Edit quote';
+
+  @override
+  String get quotationDetailTitle => 'Quote details';
+
+  @override
+  String get quotationTitleField => 'Title';
+
+  @override
+  String get quotationClient => 'Client';
+
+  @override
+  String get quotationClientRequired => 'Choose a client';
+
+  @override
+  String get quotationValidityOptional => 'Set validity (optional)';
+
+  @override
+  String quotationValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get quotationItemsTitle => 'Items';
+
+  @override
+  String quotationItemNumber(int number) {
+    return 'Item $number';
+  }
+
+  @override
+  String get quotationItemDescription => 'Description';
+
+  @override
+  String get quotationQuantity => 'Quantity';
+
+  @override
+  String get quotationUnitPrice => 'Unit price';
+
+  @override
+  String get quotationAddItem => 'Add item';
+
+  @override
+  String get quotationNotes => 'Notes and terms';
+
+  @override
+  String get quotationTotal => 'Total';
+
+  @override
+  String get quotationShare => 'Share quote';
+
+  @override
+  String get quotationShareHeading => 'Quote';
+
+  @override
+  String get quotationPublicLinkHint =>
+      'Review and respond to this quote here:';
+
+  @override
+  String get quotationMarkSent => 'Mark as sent';
+
+  @override
+  String get quotationMarkAccepted => 'Mark as accepted';
+
+  @override
+  String get quotationMarkRejected => 'Mark as rejected';
+
+  @override
+  String get quotationCancel => 'Cancel quote';
+
+  @override
+  String get quotationChangeStatus => 'Change status';
+
+  @override
+  String quotationConfirmStatus(String action) {
+    return 'Confirm action “$action”?';
+  }
+
+  @override
+  String get quotationUpdated => 'Quote status updated.';
+
+  @override
+  String get quotationStatusDraft => 'Draft';
+
+  @override
+  String get quotationStatusSent => 'Sent';
+
+  @override
+  String get quotationStatusAccepted => 'Accepted';
+
+  @override
+  String get quotationStatusRejected => 'Rejected';
+
+  @override
+  String get quotationStatusCancelled => 'Cancelled';
+
+  @override
+  String get ordersTitle => 'Orders';
+
+  @override
+  String get ordersSettingsHint => 'Create and track orders';
+
+  @override
+  String get orderModuleDisabled =>
+      'Enable Orders in business features to get started.';
+
+  @override
+  String get ordersEmpty => 'You haven\'t registered any orders yet.';
+
+  @override
+  String get orderNew => 'New order';
+
+  @override
+  String get orderEditTitle => 'Edit order';
+
+  @override
+  String get orderDetailTitle => 'Order details';
+
+  @override
+  String get orderTitleField => 'Title';
+
+  @override
+  String get orderClient => 'Client';
+
+  @override
+  String get orderClientRequired => 'Choose a client';
+
+  @override
+  String get orderItemsTitle => 'Items';
+
+  @override
+  String orderItemNumber(int number) {
+    return 'Item $number';
+  }
+
+  @override
+  String get orderItemDescription => 'Description';
+
+  @override
+  String get orderQuantity => 'Quantity';
+
+  @override
+  String get orderUnitPrice => 'Unit price';
+
+  @override
+  String get orderAddItem => 'Add item';
+
+  @override
+  String get orderNotes => 'Notes';
+
+  @override
+  String get orderTotal => 'Total';
+
+  @override
+  String get orderShare => 'Share order';
+
+  @override
+  String get orderShareHeading => 'Order';
+
+  @override
+  String get orderPublicLinkHint => 'Track your order here:';
+
+  @override
+  String get orderMarkConfirmed => 'Confirm order';
+
+  @override
+  String get orderMarkPreparing => 'Start preparing';
+
+  @override
+  String get orderMarkReady => 'Mark as ready';
+
+  @override
+  String get orderMarkDelivered => 'Mark as delivered';
+
+  @override
+  String get orderCancel => 'Cancel order';
+
+  @override
+  String get orderChangeStatus => 'Change status';
+
+  @override
+  String orderConfirmStatus(String action) {
+    return 'Confirm action “$action”?';
+  }
+
+  @override
+  String get orderUpdated => 'Order status updated.';
+
+  @override
+  String get orderStatusPending => 'Pending';
+
+  @override
+  String get orderStatusConfirmed => 'Confirmed';
+
+  @override
+  String get orderStatusPreparing => 'Preparing';
+
+  @override
+  String get orderStatusReady => 'Ready';
+
+  @override
+  String get orderStatusDelivered => 'Delivered';
+
+  @override
+  String get orderStatusCancelled => 'Cancelled';
+
+  @override
+  String get membershipsTitle => 'Memberships';
+
+  @override
+  String get membershipsSettingsHint => 'Client plans and memberships';
+
+  @override
+  String get membershipModuleDisabled =>
+      'Enable Memberships in business features to get started.';
+
+  @override
+  String get membershipsEmpty => 'You haven\'t sold any memberships yet.';
+
+  @override
+  String get membershipNew => 'New membership';
+
+  @override
+  String get membershipNoPlans =>
+      'First create a membership plan using the plans button.';
+
+  @override
+  String get membershipDetailTitle => 'Membership details';
+
+  @override
+  String get membershipClient => 'Client';
+
+  @override
+  String get membershipClientRequired => 'Choose a client';
+
+  @override
+  String get membershipPlan => 'Plan';
+
+  @override
+  String get membershipPlanRequired => 'Choose a plan';
+
+  @override
+  String membershipStartsOn(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String membershipValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get membershipPrice => 'Price';
+
+  @override
+  String get membershipStatusActive => 'Active';
+
+  @override
+  String get membershipStatusExpired => 'Expired';
+
+  @override
+  String get membershipStatusCancelled => 'Cancelled';
+
+  @override
+  String get membershipCancel => 'Cancel membership';
+
+  @override
+  String get membershipCancelConfirm => 'Cancel this membership?';
+
+  @override
+  String get membershipCancelled => 'Membership cancelled.';
+
+  @override
+  String get membershipShare => 'Share membership';
+
+  @override
+  String get membershipShareHeading => 'Membership';
+
+  @override
+  String get membershipPublicLinkHint => 'Check your membership status here:';
+
+  @override
+  String get membershipPlansTitle => 'Membership plans';
+
+  @override
+  String get membershipPlansEmpty => 'You haven\'t created any plans yet.';
+
+  @override
+  String get membershipPlanNew => 'New plan';
+
+  @override
+  String get membershipPlanEditTitle => 'Edit plan';
+
+  @override
+  String get membershipPlanName => 'Plan name';
+
+  @override
+  String get membershipPlanDescription => 'Description (optional)';
+
+  @override
+  String get membershipPlanPrice => 'Price';
+
+  @override
+  String get membershipPlanDuration => 'Duration (days)';
+
+  @override
+  String membershipPlanDurationHint(int count) {
+    return '$count days';
+  }
+
+  @override
+  String get membershipPlanDeactivate => 'Deactivate plan';
+
+  @override
+  String get membershipPlanDeactivateConfirm =>
+      'Deactivate this plan? Sold memberships are kept.';
+
+  @override
+  String get membershipPlanDeactivated => 'Plan deactivated.';
+
+  @override
+  String get rentalsTitle => 'Rentals';
+
+  @override
+  String get rentalsSettingsHint => 'Rental resources and bookings';
+
+  @override
+  String get rentalModuleDisabled =>
+      'Enable Rentals in business features to get started.';
+
+  @override
+  String get rentalsEmpty => 'You haven\'t registered any rentals yet.';
+
+  @override
+  String get rentalNew => 'New rental';
+
+  @override
+  String get rentalEditTitle => 'Edit rental';
+
+  @override
+  String get rentalDetailTitle => 'Rental details';
+
+  @override
+  String get rentalClient => 'Client';
+
+  @override
+  String get rentalClientRequired => 'Choose a client';
+
+  @override
+  String get rentalResource => 'Resource';
+
+  @override
+  String get rentalResourceRequired => 'Choose a resource';
+
+  @override
+  String get rentalNoResources =>
+      'First create a rental resource using the resources button.';
+
+  @override
+  String rentalStartAt(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String rentalEndAt(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get rentalInvalidRange => 'The end date must be after the start.';
+
+  @override
+  String get rentalTotal => 'Total';
+
+  @override
+  String get rentalNotes => 'Notes';
+
+  @override
+  String get rentalShare => 'Share rental';
+
+  @override
+  String get rentalShareHeading => 'Rental';
+
+  @override
+  String get rentalPublicLinkHint => 'Check your rental details here:';
+
+  @override
+  String get rentalMarkConfirmed => 'Confirm rental';
+
+  @override
+  String get rentalMarkDelivered => 'Mark as delivered';
+
+  @override
+  String get rentalMarkReturned => 'Mark as returned';
+
+  @override
+  String get rentalCancel => 'Cancel rental';
+
+  @override
+  String get rentalChangeStatus => 'Change status';
+
+  @override
+  String rentalConfirmStatus(String action) {
+    return 'Confirm action “$action”?';
+  }
+
+  @override
+  String get rentalUpdated => 'Rental status updated.';
+
+  @override
+  String get rentalStatusPending => 'Pending';
+
+  @override
+  String get rentalStatusConfirmed => 'Confirmed';
+
+  @override
+  String get rentalStatusDelivered => 'Delivered';
+
+  @override
+  String get rentalStatusReturned => 'Returned';
+
+  @override
+  String get rentalStatusCancelled => 'Cancelled';
+
+  @override
+  String get rentalResourcesTitle => 'Rental resources';
+
+  @override
+  String get rentalResourcesEmpty => 'You haven\'t created any resources yet.';
+
+  @override
+  String get rentalResourceNew => 'New resource';
+
+  @override
+  String get rentalResourceEditTitle => 'Edit resource';
+
+  @override
+  String get rentalResourceName => 'Resource name';
+
+  @override
+  String get rentalResourceDescription => 'Description (optional)';
+
+  @override
+  String get rentalResourcePrice => 'Price';
+
+  @override
+  String get rentalResourceDeactivate => 'Deactivate resource';
+
+  @override
+  String get rentalResourceDeactivateConfirm =>
+      'Deactivate this resource? Registered rentals are kept.';
+
+  @override
+  String get rentalResourceDeactivated => 'Resource deactivated.';
+
+  @override
+  String get classesTitle => 'Group classes';
+
+  @override
+  String get classesSettingsHint => 'Classes, capacity and enrollments';
+
+  @override
+  String get classModuleDisabled =>
+      'Enable Group classes in business features to get started.';
+
+  @override
+  String get classesEmpty => 'You haven\'t scheduled any classes yet.';
+
+  @override
+  String get classNew => 'New class';
+
+  @override
+  String get classEditTitle => 'Edit class';
+
+  @override
+  String get classDetailTitle => 'Class details';
+
+  @override
+  String get className => 'Class name';
+
+  @override
+  String get classDescription => 'Description (optional)';
+
+  @override
+  String get classInstructor => 'Instructor';
+
+  @override
+  String classStartAt(String date) {
+    return 'Starts: $date';
+  }
+
+  @override
+  String classEndAt(String date) {
+    return 'Ends: $date';
+  }
+
+  @override
+  String get classCapacity => 'Capacity';
+
+  @override
+  String classCapacityHint(int enrolled, int capacity) {
+    return '$enrolled of $capacity enrolled';
+  }
+
+  @override
+  String get classPrice => 'Price';
+
+  @override
+  String get classCapacityInvalid => 'Capacity must be at least 1';
+
+  @override
+  String get classInvalidRange => 'The end date must be after the start.';
+
+  @override
+  String get classDeactivate => 'Deactivate class';
+
+  @override
+  String get classDeactivateConfirm =>
+      'Deactivate this class? Registered enrollments are kept.';
+
+  @override
+  String get classDeactivated => 'Class deactivated.';
+
+  @override
+  String get classEnroll => 'Enroll client';
+
+  @override
+  String get classEnrollmentClient => 'Client';
+
+  @override
+  String get classEnrollmentClientRequired => 'Choose a client';
+
+  @override
+  String get classEnrollmentsTitle => 'Enrollments';
+
+  @override
+  String get classEnrollmentsEmpty => 'No clients enrolled yet.';
+
+  @override
+  String get classEnrollmentMarkAttended => 'Mark as attended';
+
+  @override
+  String get classEnrollmentCancel => 'Cancel enrollment';
+
+  @override
+  String get classEnrollmentCancelled => 'Enrollment cancelled.';
+
+  @override
+  String get classEnrollmentAttended => 'Attendance recorded.';
+
+  @override
+  String get classEnrollmentShare => 'Share enrollment';
+
+  @override
+  String get classEnrollmentShareHeading => 'Class enrollment';
+
+  @override
+  String get classEnrollmentPublicLinkHint => 'Check your class details here:';
+
+  @override
+  String get classEnrollmentStatusInscribed => 'Enrolled';
+
+  @override
+  String get classEnrollmentStatusAttended => 'Attended';
+
+  @override
+  String get classEnrollmentStatusCancelled => 'Cancelled';
+
+  @override
+  String classEnrollmentConfirmAction(String action) {
+    return 'Confirm action “$action”?';
+  }
 
   @override
   String get settingsPrivacy => 'Privacy policy';

@@ -173,6 +173,36 @@ class AppLocalizationsEs extends AppLocalizations {
   String get industryOtro => 'Otro';
 
   @override
+  String get industryBeauty => 'Belleza y cuidado personal';
+
+  @override
+  String get industryAutomotive => 'Automotriz';
+
+  @override
+  String get industryFood => 'Gastronomía';
+
+  @override
+  String get industryEvents => 'Decoración y eventos';
+
+  @override
+  String get industrySports => 'Deporte y entretenimiento';
+
+  @override
+  String get industryHomeServices => 'Servicios para el hogar';
+
+  @override
+  String get industryProfessional => 'Servicios profesionales';
+
+  @override
+  String get industryPets => 'Mascotas';
+
+  @override
+  String get industryRentals => 'Alquileres';
+
+  @override
+  String get industryOther => 'Otros';
+
+  @override
   String get navAppointments => 'Agenda';
 
   @override
@@ -216,6 +246,659 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsBusiness => 'Negocio';
+
+  @override
+  String get businessFeaturesTitle => 'Funciones del negocio';
+
+  @override
+  String get businessFeaturesDescription =>
+      'Elige qué módulos se ajustan a tu negocio.';
+
+  @override
+  String get businessFeaturesInitialHint =>
+      'La agenda actual se conserva. Puedes aplicar las sugerencias del rubro y guardar cuando quieras.';
+
+  @override
+  String get businessFeaturesOwnerOnly =>
+      'Solo el dueño puede cambiar esta configuración.';
+
+  @override
+  String get businessFeaturesUseRecommendations => 'Usar sugerencias del rubro';
+
+  @override
+  String get businessFeaturesSave => 'Guardar configuración';
+
+  @override
+  String get businessFeaturesSaved => 'Configuración guardada.';
+
+  @override
+  String get businessFeatureAppointments => 'Agenda de citas';
+
+  @override
+  String get businessFeatureOrders => 'Pedidos';
+
+  @override
+  String get businessFeatureQuotations => 'Cotizaciones';
+
+  @override
+  String get businessFeatureGroupClasses => 'Clases grupales';
+
+  @override
+  String get businessFeatureRentals => 'Alquileres';
+
+  @override
+  String get businessFeatureMemberships => 'Membresías';
+
+  @override
+  String get businessFeatureCore => 'Función base de Citurno';
+
+  @override
+  String get businessFeatureNotIncluded => 'No incluido en el plan actual';
+
+  @override
+  String get businessFeatureReady => 'Disponible';
+
+  @override
+  String get businessFeatureComingSoon =>
+      'Preferencia guardada; módulo en implementación';
+
+  @override
+  String get businessFeatureRecommended => 'Sugerido para este rubro';
+
+  @override
+  String get quotationsTitle => 'Cotizaciones';
+
+  @override
+  String get quotationsSettingsHint => 'Crear y compartir cotizaciones';
+
+  @override
+  String get quotationModuleDisabled =>
+      'Activa Cotizaciones en las funciones del negocio para comenzar.';
+
+  @override
+  String get quotationsEmpty => 'Aún no has creado cotizaciones.';
+
+  @override
+  String get quotationNew => 'Nueva cotización';
+
+  @override
+  String get quotationEditTitle => 'Editar cotización';
+
+  @override
+  String get quotationDetailTitle => 'Detalle de cotización';
+
+  @override
+  String get quotationTitleField => 'Título';
+
+  @override
+  String get quotationClient => 'Cliente';
+
+  @override
+  String get quotationClientRequired => 'Selecciona un cliente';
+
+  @override
+  String get quotationValidityOptional => 'Definir vigencia (opcional)';
+
+  @override
+  String quotationValidUntil(String date) {
+    return 'Válida hasta $date';
+  }
+
+  @override
+  String get quotationItemsTitle => 'Conceptos';
+
+  @override
+  String quotationItemNumber(int number) {
+    return 'Concepto $number';
+  }
+
+  @override
+  String get quotationItemDescription => 'Descripción';
+
+  @override
+  String get quotationQuantity => 'Cantidad';
+
+  @override
+  String get quotationUnitPrice => 'Precio unitario';
+
+  @override
+  String get quotationAddItem => 'Agregar concepto';
+
+  @override
+  String get quotationNotes => 'Notas y condiciones';
+
+  @override
+  String get quotationTotal => 'Total';
+
+  @override
+  String get quotationShare => 'Compartir cotización';
+
+  @override
+  String get quotationShareHeading => 'Cotización';
+
+  @override
+  String get quotationPublicLinkHint =>
+      'Revisa y responde esta cotización aquí:';
+
+  @override
+  String get quotationMarkSent => 'Marcar como enviada';
+
+  @override
+  String get quotationMarkAccepted => 'Marcar como aceptada';
+
+  @override
+  String get quotationMarkRejected => 'Marcar como rechazada';
+
+  @override
+  String get quotationCancel => 'Cancelar cotización';
+
+  @override
+  String get quotationChangeStatus => 'Cambiar estado';
+
+  @override
+  String quotationConfirmStatus(String action) {
+    return '¿Confirmas la acción «$action»?';
+  }
+
+  @override
+  String get quotationUpdated => 'Estado de la cotización actualizado.';
+
+  @override
+  String get quotationStatusDraft => 'Borrador';
+
+  @override
+  String get quotationStatusSent => 'Enviada';
+
+  @override
+  String get quotationStatusAccepted => 'Aceptada';
+
+  @override
+  String get quotationStatusRejected => 'Rechazada';
+
+  @override
+  String get quotationStatusCancelled => 'Cancelada';
+
+  @override
+  String get ordersTitle => 'Pedidos';
+
+  @override
+  String get ordersSettingsHint => 'Registrar y seguir pedidos';
+
+  @override
+  String get orderModuleDisabled =>
+      'Activa Pedidos en las funciones del negocio para comenzar.';
+
+  @override
+  String get ordersEmpty => 'Aún no has registrado pedidos.';
+
+  @override
+  String get orderNew => 'Nuevo pedido';
+
+  @override
+  String get orderEditTitle => 'Editar pedido';
+
+  @override
+  String get orderDetailTitle => 'Detalle del pedido';
+
+  @override
+  String get orderTitleField => 'Título';
+
+  @override
+  String get orderClient => 'Cliente';
+
+  @override
+  String get orderClientRequired => 'Selecciona un cliente';
+
+  @override
+  String get orderItemsTitle => 'Conceptos';
+
+  @override
+  String orderItemNumber(int number) {
+    return 'Concepto $number';
+  }
+
+  @override
+  String get orderItemDescription => 'Descripción';
+
+  @override
+  String get orderQuantity => 'Cantidad';
+
+  @override
+  String get orderUnitPrice => 'Precio unitario';
+
+  @override
+  String get orderAddItem => 'Agregar concepto';
+
+  @override
+  String get orderNotes => 'Notas';
+
+  @override
+  String get orderTotal => 'Total';
+
+  @override
+  String get orderShare => 'Compartir pedido';
+
+  @override
+  String get orderShareHeading => 'Pedido';
+
+  @override
+  String get orderPublicLinkHint => 'Consulta el avance de tu pedido aquí:';
+
+  @override
+  String get orderMarkConfirmed => 'Confirmar pedido';
+
+  @override
+  String get orderMarkPreparing => 'Iniciar preparación';
+
+  @override
+  String get orderMarkReady => 'Marcar listo';
+
+  @override
+  String get orderMarkDelivered => 'Marcar entregado';
+
+  @override
+  String get orderCancel => 'Cancelar pedido';
+
+  @override
+  String get orderChangeStatus => 'Cambiar estado';
+
+  @override
+  String orderConfirmStatus(String action) {
+    return '¿Confirmas la acción «$action»?';
+  }
+
+  @override
+  String get orderUpdated => 'Estado del pedido actualizado.';
+
+  @override
+  String get orderStatusPending => 'Pendiente';
+
+  @override
+  String get orderStatusConfirmed => 'Confirmado';
+
+  @override
+  String get orderStatusPreparing => 'En preparación';
+
+  @override
+  String get orderStatusReady => 'Listo';
+
+  @override
+  String get orderStatusDelivered => 'Entregado';
+
+  @override
+  String get orderStatusCancelled => 'Cancelado';
+
+  @override
+  String get membershipsTitle => 'Membresías';
+
+  @override
+  String get membershipsSettingsHint => 'Planes y membresías de clientes';
+
+  @override
+  String get membershipModuleDisabled =>
+      'Activa Membresías en las funciones del negocio para comenzar.';
+
+  @override
+  String get membershipsEmpty => 'Aún no has vendido membresías.';
+
+  @override
+  String get membershipNew => 'Nueva membresía';
+
+  @override
+  String get membershipNoPlans =>
+      'Primero crea un plan de membresía desde el botón de planes.';
+
+  @override
+  String get membershipDetailTitle => 'Detalle de membresía';
+
+  @override
+  String get membershipClient => 'Cliente';
+
+  @override
+  String get membershipClientRequired => 'Selecciona un cliente';
+
+  @override
+  String get membershipPlan => 'Plan';
+
+  @override
+  String get membershipPlanRequired => 'Selecciona un plan';
+
+  @override
+  String membershipStartsOn(String date) {
+    return 'Inicia el $date';
+  }
+
+  @override
+  String membershipValidUntil(String date) {
+    return 'Válida hasta $date';
+  }
+
+  @override
+  String get membershipPrice => 'Precio';
+
+  @override
+  String get membershipStatusActive => 'Vigente';
+
+  @override
+  String get membershipStatusExpired => 'Vencida';
+
+  @override
+  String get membershipStatusCancelled => 'Cancelada';
+
+  @override
+  String get membershipCancel => 'Cancelar membresía';
+
+  @override
+  String get membershipCancelConfirm => '¿Cancelar esta membresía?';
+
+  @override
+  String get membershipCancelled => 'Membresía cancelada.';
+
+  @override
+  String get membershipShare => 'Compartir membresía';
+
+  @override
+  String get membershipShareHeading => 'Membresía';
+
+  @override
+  String get membershipPublicLinkHint =>
+      'Consulta la vigencia de tu membresía aquí:';
+
+  @override
+  String get membershipPlansTitle => 'Planes de membresía';
+
+  @override
+  String get membershipPlansEmpty => 'Aún no has creado planes.';
+
+  @override
+  String get membershipPlanNew => 'Nuevo plan';
+
+  @override
+  String get membershipPlanEditTitle => 'Editar plan';
+
+  @override
+  String get membershipPlanName => 'Nombre del plan';
+
+  @override
+  String get membershipPlanDescription => 'Descripción (opcional)';
+
+  @override
+  String get membershipPlanPrice => 'Precio';
+
+  @override
+  String get membershipPlanDuration => 'Duración (días)';
+
+  @override
+  String membershipPlanDurationHint(int count) {
+    return '$count días';
+  }
+
+  @override
+  String get membershipPlanDeactivate => 'Desactivar plan';
+
+  @override
+  String get membershipPlanDeactivateConfirm =>
+      '¿Desactivar este plan? Las membresías vendidas se conservan.';
+
+  @override
+  String get membershipPlanDeactivated => 'Plan desactivado.';
+
+  @override
+  String get rentalsTitle => 'Alquileres';
+
+  @override
+  String get rentalsSettingsHint => 'Recursos y reservas de alquiler';
+
+  @override
+  String get rentalModuleDisabled =>
+      'Activa Alquileres en las funciones del negocio para comenzar.';
+
+  @override
+  String get rentalsEmpty => 'Aún no has registrado alquileres.';
+
+  @override
+  String get rentalNew => 'Nuevo alquiler';
+
+  @override
+  String get rentalEditTitle => 'Editar alquiler';
+
+  @override
+  String get rentalDetailTitle => 'Detalle del alquiler';
+
+  @override
+  String get rentalClient => 'Cliente';
+
+  @override
+  String get rentalClientRequired => 'Selecciona un cliente';
+
+  @override
+  String get rentalResource => 'Recurso';
+
+  @override
+  String get rentalResourceRequired => 'Selecciona un recurso';
+
+  @override
+  String get rentalNoResources =>
+      'Primero crea un recurso alquilable desde el botón de recursos.';
+
+  @override
+  String rentalStartAt(String date) {
+    return 'Desde $date';
+  }
+
+  @override
+  String rentalEndAt(String date) {
+    return 'Hasta $date';
+  }
+
+  @override
+  String get rentalInvalidRange =>
+      'La fecha de fin debe ser posterior al inicio.';
+
+  @override
+  String get rentalTotal => 'Total';
+
+  @override
+  String get rentalNotes => 'Notas';
+
+  @override
+  String get rentalShare => 'Compartir alquiler';
+
+  @override
+  String get rentalShareHeading => 'Alquiler';
+
+  @override
+  String get rentalPublicLinkHint =>
+      'Consulta los detalles de tu alquiler aquí:';
+
+  @override
+  String get rentalMarkConfirmed => 'Confirmar alquiler';
+
+  @override
+  String get rentalMarkDelivered => 'Marcar entregado';
+
+  @override
+  String get rentalMarkReturned => 'Marcar devuelto';
+
+  @override
+  String get rentalCancel => 'Cancelar alquiler';
+
+  @override
+  String get rentalChangeStatus => 'Cambiar estado';
+
+  @override
+  String rentalConfirmStatus(String action) {
+    return '¿Confirmas la acción «$action»?';
+  }
+
+  @override
+  String get rentalUpdated => 'Estado del alquiler actualizado.';
+
+  @override
+  String get rentalStatusPending => 'Pendiente';
+
+  @override
+  String get rentalStatusConfirmed => 'Confirmado';
+
+  @override
+  String get rentalStatusDelivered => 'Entregado';
+
+  @override
+  String get rentalStatusReturned => 'Devuelto';
+
+  @override
+  String get rentalStatusCancelled => 'Cancelado';
+
+  @override
+  String get rentalResourcesTitle => 'Recursos alquilables';
+
+  @override
+  String get rentalResourcesEmpty => 'Aún no has creado recursos.';
+
+  @override
+  String get rentalResourceNew => 'Nuevo recurso';
+
+  @override
+  String get rentalResourceEditTitle => 'Editar recurso';
+
+  @override
+  String get rentalResourceName => 'Nombre del recurso';
+
+  @override
+  String get rentalResourceDescription => 'Descripción (opcional)';
+
+  @override
+  String get rentalResourcePrice => 'Precio';
+
+  @override
+  String get rentalResourceDeactivate => 'Desactivar recurso';
+
+  @override
+  String get rentalResourceDeactivateConfirm =>
+      '¿Desactivar este recurso? Los alquileres registrados se conservan.';
+
+  @override
+  String get rentalResourceDeactivated => 'Recurso desactivado.';
+
+  @override
+  String get classesTitle => 'Clases grupales';
+
+  @override
+  String get classesSettingsHint => 'Clases, cupos e inscripciones';
+
+  @override
+  String get classModuleDisabled =>
+      'Activa Clases grupales en las funciones del negocio para comenzar.';
+
+  @override
+  String get classesEmpty => 'Aún no has programado clases.';
+
+  @override
+  String get classNew => 'Nueva clase';
+
+  @override
+  String get classEditTitle => 'Editar clase';
+
+  @override
+  String get classDetailTitle => 'Detalle de la clase';
+
+  @override
+  String get className => 'Nombre de la clase';
+
+  @override
+  String get classDescription => 'Descripción (opcional)';
+
+  @override
+  String get classInstructor => 'Instructor';
+
+  @override
+  String classStartAt(String date) {
+    return 'Inicio: $date';
+  }
+
+  @override
+  String classEndAt(String date) {
+    return 'Fin: $date';
+  }
+
+  @override
+  String get classCapacity => 'Cupo';
+
+  @override
+  String classCapacityHint(int enrolled, int capacity) {
+    return '$enrolled de $capacity inscritos';
+  }
+
+  @override
+  String get classPrice => 'Precio';
+
+  @override
+  String get classCapacityInvalid => 'El cupo debe ser al menos 1';
+
+  @override
+  String get classInvalidRange =>
+      'La fecha de fin debe ser posterior al inicio.';
+
+  @override
+  String get classDeactivate => 'Desactivar clase';
+
+  @override
+  String get classDeactivateConfirm =>
+      '¿Desactivar esta clase? Las inscripciones registradas se conservan.';
+
+  @override
+  String get classDeactivated => 'Clase desactivada.';
+
+  @override
+  String get classEnroll => 'Inscribir cliente';
+
+  @override
+  String get classEnrollmentClient => 'Cliente';
+
+  @override
+  String get classEnrollmentClientRequired => 'Selecciona un cliente';
+
+  @override
+  String get classEnrollmentsTitle => 'Inscripciones';
+
+  @override
+  String get classEnrollmentsEmpty => 'Aún no hay clientes inscritos.';
+
+  @override
+  String get classEnrollmentMarkAttended => 'Marcar asistió';
+
+  @override
+  String get classEnrollmentCancel => 'Cancelar inscripción';
+
+  @override
+  String get classEnrollmentCancelled => 'Inscripción cancelada.';
+
+  @override
+  String get classEnrollmentAttended => 'Asistencia registrada.';
+
+  @override
+  String get classEnrollmentShare => 'Compartir inscripción';
+
+  @override
+  String get classEnrollmentShareHeading => 'Inscripción a clase';
+
+  @override
+  String get classEnrollmentPublicLinkHint =>
+      'Consulta los detalles de tu clase aquí:';
+
+  @override
+  String get classEnrollmentStatusInscribed => 'Inscrita';
+
+  @override
+  String get classEnrollmentStatusAttended => 'Asistió';
+
+  @override
+  String get classEnrollmentStatusCancelled => 'Cancelada';
+
+  @override
+  String classEnrollmentConfirmAction(String action) {
+    return '¿Confirmas la acción «$action»?';
+  }
 
   @override
   String get settingsPrivacy => 'Política de privacidad';

@@ -348,7 +348,9 @@ class _BusinessFormSheetState extends ConsumerState<_BusinessFormSheet> {
             ),
             const SizedBox(height: 8),
             TextButton(
-              onPressed: _saving ? null : () => Navigator.of(context).pop(false),
+              onPressed: _saving
+                  ? null
+                  : () => Navigator.of(context).pop(false),
               child: Text(l10n.commonCancel),
             ),
           ],

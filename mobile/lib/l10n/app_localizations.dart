@@ -410,6 +410,66 @@ abstract class AppLocalizations {
   /// **'Otro'**
   String get industryOtro;
 
+  /// No description provided for @industryBeauty.
+  ///
+  /// In es, this message translates to:
+  /// **'Belleza y cuidado personal'**
+  String get industryBeauty;
+
+  /// No description provided for @industryAutomotive.
+  ///
+  /// In es, this message translates to:
+  /// **'Automotriz'**
+  String get industryAutomotive;
+
+  /// No description provided for @industryFood.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastronomía'**
+  String get industryFood;
+
+  /// No description provided for @industryEvents.
+  ///
+  /// In es, this message translates to:
+  /// **'Decoración y eventos'**
+  String get industryEvents;
+
+  /// No description provided for @industrySports.
+  ///
+  /// In es, this message translates to:
+  /// **'Deporte y entretenimiento'**
+  String get industrySports;
+
+  /// No description provided for @industryHomeServices.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicios para el hogar'**
+  String get industryHomeServices;
+
+  /// No description provided for @industryProfessional.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicios profesionales'**
+  String get industryProfessional;
+
+  /// No description provided for @industryPets.
+  ///
+  /// In es, this message translates to:
+  /// **'Mascotas'**
+  String get industryPets;
+
+  /// No description provided for @industryRentals.
+  ///
+  /// In es, this message translates to:
+  /// **'Alquileres'**
+  String get industryRentals;
+
+  /// No description provided for @industryOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otros'**
+  String get industryOther;
+
   /// No description provided for @navAppointments.
   ///
   /// In es, this message translates to:
@@ -499,6 +559,1212 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Negocio'**
   String get settingsBusiness;
+
+  /// No description provided for @businessFeaturesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Funciones del negocio'**
+  String get businessFeaturesTitle;
+
+  /// No description provided for @businessFeaturesDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige qué módulos se ajustan a tu negocio.'**
+  String get businessFeaturesDescription;
+
+  /// No description provided for @businessFeaturesInitialHint.
+  ///
+  /// In es, this message translates to:
+  /// **'La agenda actual se conserva. Puedes aplicar las sugerencias del rubro y guardar cuando quieras.'**
+  String get businessFeaturesInitialHint;
+
+  /// No description provided for @businessFeaturesOwnerOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo el dueño puede cambiar esta configuración.'**
+  String get businessFeaturesOwnerOnly;
+
+  /// No description provided for @businessFeaturesUseRecommendations.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar sugerencias del rubro'**
+  String get businessFeaturesUseRecommendations;
+
+  /// No description provided for @businessFeaturesSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar configuración'**
+  String get businessFeaturesSave;
+
+  /// No description provided for @businessFeaturesSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración guardada.'**
+  String get businessFeaturesSaved;
+
+  /// No description provided for @businessFeatureAppointments.
+  ///
+  /// In es, this message translates to:
+  /// **'Agenda de citas'**
+  String get businessFeatureAppointments;
+
+  /// No description provided for @businessFeatureOrders.
+  ///
+  /// In es, this message translates to:
+  /// **'Pedidos'**
+  String get businessFeatureOrders;
+
+  /// No description provided for @businessFeatureQuotations.
+  ///
+  /// In es, this message translates to:
+  /// **'Cotizaciones'**
+  String get businessFeatureQuotations;
+
+  /// No description provided for @businessFeatureGroupClasses.
+  ///
+  /// In es, this message translates to:
+  /// **'Clases grupales'**
+  String get businessFeatureGroupClasses;
+
+  /// No description provided for @businessFeatureRentals.
+  ///
+  /// In es, this message translates to:
+  /// **'Alquileres'**
+  String get businessFeatureRentals;
+
+  /// No description provided for @businessFeatureMemberships.
+  ///
+  /// In es, this message translates to:
+  /// **'Membresías'**
+  String get businessFeatureMemberships;
+
+  /// No description provided for @businessFeatureCore.
+  ///
+  /// In es, this message translates to:
+  /// **'Función base de Citurno'**
+  String get businessFeatureCore;
+
+  /// No description provided for @businessFeatureNotIncluded.
+  ///
+  /// In es, this message translates to:
+  /// **'No incluido en el plan actual'**
+  String get businessFeatureNotIncluded;
+
+  /// No description provided for @businessFeatureReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponible'**
+  String get businessFeatureReady;
+
+  /// No description provided for @businessFeatureComingSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'Preferencia guardada; módulo en implementación'**
+  String get businessFeatureComingSoon;
+
+  /// No description provided for @businessFeatureRecommended.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerido para este rubro'**
+  String get businessFeatureRecommended;
+
+  /// No description provided for @quotationsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cotizaciones'**
+  String get quotationsTitle;
+
+  /// No description provided for @quotationsSettingsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear y compartir cotizaciones'**
+  String get quotationsSettingsHint;
+
+  /// No description provided for @quotationModuleDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa Cotizaciones en las funciones del negocio para comenzar.'**
+  String get quotationModuleDisabled;
+
+  /// No description provided for @quotationsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has creado cotizaciones.'**
+  String get quotationsEmpty;
+
+  /// No description provided for @quotationNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva cotización'**
+  String get quotationNew;
+
+  /// No description provided for @quotationEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar cotización'**
+  String get quotationEditTitle;
+
+  /// No description provided for @quotationDetailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalle de cotización'**
+  String get quotationDetailTitle;
+
+  /// No description provided for @quotationTitleField.
+  ///
+  /// In es, this message translates to:
+  /// **'Título'**
+  String get quotationTitleField;
+
+  /// No description provided for @quotationClient.
+  ///
+  /// In es, this message translates to:
+  /// **'Cliente'**
+  String get quotationClient;
+
+  /// No description provided for @quotationClientRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un cliente'**
+  String get quotationClientRequired;
+
+  /// No description provided for @quotationValidityOptional.
+  ///
+  /// In es, this message translates to:
+  /// **'Definir vigencia (opcional)'**
+  String get quotationValidityOptional;
+
+  /// No description provided for @quotationValidUntil.
+  ///
+  /// In es, this message translates to:
+  /// **'Válida hasta {date}'**
+  String quotationValidUntil(String date);
+
+  /// No description provided for @quotationItemsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Conceptos'**
+  String get quotationItemsTitle;
+
+  /// No description provided for @quotationItemNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Concepto {number}'**
+  String quotationItemNumber(int number);
+
+  /// No description provided for @quotationItemDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción'**
+  String get quotationItemDescription;
+
+  /// No description provided for @quotationQuantity.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad'**
+  String get quotationQuantity;
+
+  /// No description provided for @quotationUnitPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio unitario'**
+  String get quotationUnitPrice;
+
+  /// No description provided for @quotationAddItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar concepto'**
+  String get quotationAddItem;
+
+  /// No description provided for @quotationNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas y condiciones'**
+  String get quotationNotes;
+
+  /// No description provided for @quotationTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Total'**
+  String get quotationTotal;
+
+  /// No description provided for @quotationShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir cotización'**
+  String get quotationShare;
+
+  /// No description provided for @quotationShareHeading.
+  ///
+  /// In es, this message translates to:
+  /// **'Cotización'**
+  String get quotationShareHeading;
+
+  /// No description provided for @quotationPublicLinkHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa y responde esta cotización aquí:'**
+  String get quotationPublicLinkHint;
+
+  /// No description provided for @quotationMarkSent.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar como enviada'**
+  String get quotationMarkSent;
+
+  /// No description provided for @quotationMarkAccepted.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar como aceptada'**
+  String get quotationMarkAccepted;
+
+  /// No description provided for @quotationMarkRejected.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar como rechazada'**
+  String get quotationMarkRejected;
+
+  /// No description provided for @quotationCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar cotización'**
+  String get quotationCancel;
+
+  /// No description provided for @quotationChangeStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar estado'**
+  String get quotationChangeStatus;
+
+  /// No description provided for @quotationConfirmStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Confirmas la acción «{action}»?'**
+  String quotationConfirmStatus(String action);
+
+  /// No description provided for @quotationUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado de la cotización actualizado.'**
+  String get quotationUpdated;
+
+  /// No description provided for @quotationStatusDraft.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrador'**
+  String get quotationStatusDraft;
+
+  /// No description provided for @quotationStatusSent.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviada'**
+  String get quotationStatusSent;
+
+  /// No description provided for @quotationStatusAccepted.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptada'**
+  String get quotationStatusAccepted;
+
+  /// No description provided for @quotationStatusRejected.
+  ///
+  /// In es, this message translates to:
+  /// **'Rechazada'**
+  String get quotationStatusRejected;
+
+  /// No description provided for @quotationStatusCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelada'**
+  String get quotationStatusCancelled;
+
+  /// No description provided for @ordersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pedidos'**
+  String get ordersTitle;
+
+  /// No description provided for @ordersSettingsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar y seguir pedidos'**
+  String get ordersSettingsHint;
+
+  /// No description provided for @orderModuleDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa Pedidos en las funciones del negocio para comenzar.'**
+  String get orderModuleDisabled;
+
+  /// No description provided for @ordersEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has registrado pedidos.'**
+  String get ordersEmpty;
+
+  /// No description provided for @orderNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo pedido'**
+  String get orderNew;
+
+  /// No description provided for @orderEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar pedido'**
+  String get orderEditTitle;
+
+  /// No description provided for @orderDetailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalle del pedido'**
+  String get orderDetailTitle;
+
+  /// No description provided for @orderTitleField.
+  ///
+  /// In es, this message translates to:
+  /// **'Título'**
+  String get orderTitleField;
+
+  /// No description provided for @orderClient.
+  ///
+  /// In es, this message translates to:
+  /// **'Cliente'**
+  String get orderClient;
+
+  /// No description provided for @orderClientRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un cliente'**
+  String get orderClientRequired;
+
+  /// No description provided for @orderItemsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Conceptos'**
+  String get orderItemsTitle;
+
+  /// No description provided for @orderItemNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Concepto {number}'**
+  String orderItemNumber(int number);
+
+  /// No description provided for @orderItemDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción'**
+  String get orderItemDescription;
+
+  /// No description provided for @orderQuantity.
+  ///
+  /// In es, this message translates to:
+  /// **'Cantidad'**
+  String get orderQuantity;
+
+  /// No description provided for @orderUnitPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio unitario'**
+  String get orderUnitPrice;
+
+  /// No description provided for @orderAddItem.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar concepto'**
+  String get orderAddItem;
+
+  /// No description provided for @orderNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get orderNotes;
+
+  /// No description provided for @orderTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Total'**
+  String get orderTotal;
+
+  /// No description provided for @orderShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir pedido'**
+  String get orderShare;
+
+  /// No description provided for @orderShareHeading.
+  ///
+  /// In es, this message translates to:
+  /// **'Pedido'**
+  String get orderShareHeading;
+
+  /// No description provided for @orderPublicLinkHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta el avance de tu pedido aquí:'**
+  String get orderPublicLinkHint;
+
+  /// No description provided for @orderMarkConfirmed.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar pedido'**
+  String get orderMarkConfirmed;
+
+  /// No description provided for @orderMarkPreparing.
+  ///
+  /// In es, this message translates to:
+  /// **'Iniciar preparación'**
+  String get orderMarkPreparing;
+
+  /// No description provided for @orderMarkReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar listo'**
+  String get orderMarkReady;
+
+  /// No description provided for @orderMarkDelivered.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar entregado'**
+  String get orderMarkDelivered;
+
+  /// No description provided for @orderCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar pedido'**
+  String get orderCancel;
+
+  /// No description provided for @orderChangeStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar estado'**
+  String get orderChangeStatus;
+
+  /// No description provided for @orderConfirmStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Confirmas la acción «{action}»?'**
+  String orderConfirmStatus(String action);
+
+  /// No description provided for @orderUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado del pedido actualizado.'**
+  String get orderUpdated;
+
+  /// No description provided for @orderStatusPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente'**
+  String get orderStatusPending;
+
+  /// No description provided for @orderStatusConfirmed.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmado'**
+  String get orderStatusConfirmed;
+
+  /// No description provided for @orderStatusPreparing.
+  ///
+  /// In es, this message translates to:
+  /// **'En preparación'**
+  String get orderStatusPreparing;
+
+  /// No description provided for @orderStatusReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo'**
+  String get orderStatusReady;
+
+  /// No description provided for @orderStatusDelivered.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregado'**
+  String get orderStatusDelivered;
+
+  /// No description provided for @orderStatusCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelado'**
+  String get orderStatusCancelled;
+
+  /// No description provided for @membershipsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Membresías'**
+  String get membershipsTitle;
+
+  /// No description provided for @membershipsSettingsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Planes y membresías de clientes'**
+  String get membershipsSettingsHint;
+
+  /// No description provided for @membershipModuleDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa Membresías en las funciones del negocio para comenzar.'**
+  String get membershipModuleDisabled;
+
+  /// No description provided for @membershipsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has vendido membresías.'**
+  String get membershipsEmpty;
+
+  /// No description provided for @membershipNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva membresía'**
+  String get membershipNew;
+
+  /// No description provided for @membershipNoPlans.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero crea un plan de membresía desde el botón de planes.'**
+  String get membershipNoPlans;
+
+  /// No description provided for @membershipDetailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalle de membresía'**
+  String get membershipDetailTitle;
+
+  /// No description provided for @membershipClient.
+  ///
+  /// In es, this message translates to:
+  /// **'Cliente'**
+  String get membershipClient;
+
+  /// No description provided for @membershipClientRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un cliente'**
+  String get membershipClientRequired;
+
+  /// No description provided for @membershipPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan'**
+  String get membershipPlan;
+
+  /// No description provided for @membershipPlanRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un plan'**
+  String get membershipPlanRequired;
+
+  /// No description provided for @membershipStartsOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicia el {date}'**
+  String membershipStartsOn(String date);
+
+  /// No description provided for @membershipValidUntil.
+  ///
+  /// In es, this message translates to:
+  /// **'Válida hasta {date}'**
+  String membershipValidUntil(String date);
+
+  /// No description provided for @membershipPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio'**
+  String get membershipPrice;
+
+  /// No description provided for @membershipStatusActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Vigente'**
+  String get membershipStatusActive;
+
+  /// No description provided for @membershipStatusExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'Vencida'**
+  String get membershipStatusExpired;
+
+  /// No description provided for @membershipStatusCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelada'**
+  String get membershipStatusCancelled;
+
+  /// No description provided for @membershipCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar membresía'**
+  String get membershipCancel;
+
+  /// No description provided for @membershipCancelConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cancelar esta membresía?'**
+  String get membershipCancelConfirm;
+
+  /// No description provided for @membershipCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Membresía cancelada.'**
+  String get membershipCancelled;
+
+  /// No description provided for @membershipShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir membresía'**
+  String get membershipShare;
+
+  /// No description provided for @membershipShareHeading.
+  ///
+  /// In es, this message translates to:
+  /// **'Membresía'**
+  String get membershipShareHeading;
+
+  /// No description provided for @membershipPublicLinkHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta la vigencia de tu membresía aquí:'**
+  String get membershipPublicLinkHint;
+
+  /// No description provided for @membershipPlansTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Planes de membresía'**
+  String get membershipPlansTitle;
+
+  /// No description provided for @membershipPlansEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has creado planes.'**
+  String get membershipPlansEmpty;
+
+  /// No description provided for @membershipPlanNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo plan'**
+  String get membershipPlanNew;
+
+  /// No description provided for @membershipPlanEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar plan'**
+  String get membershipPlanEditTitle;
+
+  /// No description provided for @membershipPlanName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del plan'**
+  String get membershipPlanName;
+
+  /// No description provided for @membershipPlanDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción (opcional)'**
+  String get membershipPlanDescription;
+
+  /// No description provided for @membershipPlanPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio'**
+  String get membershipPlanPrice;
+
+  /// No description provided for @membershipPlanDuration.
+  ///
+  /// In es, this message translates to:
+  /// **'Duración (días)'**
+  String get membershipPlanDuration;
+
+  /// No description provided for @membershipPlanDurationHint.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} días'**
+  String membershipPlanDurationHint(int count);
+
+  /// No description provided for @membershipPlanDeactivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivar plan'**
+  String get membershipPlanDeactivate;
+
+  /// No description provided for @membershipPlanDeactivateConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desactivar este plan? Las membresías vendidas se conservan.'**
+  String get membershipPlanDeactivateConfirm;
+
+  /// No description provided for @membershipPlanDeactivated.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan desactivado.'**
+  String get membershipPlanDeactivated;
+
+  /// No description provided for @rentalsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Alquileres'**
+  String get rentalsTitle;
+
+  /// No description provided for @rentalsSettingsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Recursos y reservas de alquiler'**
+  String get rentalsSettingsHint;
+
+  /// No description provided for @rentalModuleDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa Alquileres en las funciones del negocio para comenzar.'**
+  String get rentalModuleDisabled;
+
+  /// No description provided for @rentalsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has registrado alquileres.'**
+  String get rentalsEmpty;
+
+  /// No description provided for @rentalNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo alquiler'**
+  String get rentalNew;
+
+  /// No description provided for @rentalEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar alquiler'**
+  String get rentalEditTitle;
+
+  /// No description provided for @rentalDetailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalle del alquiler'**
+  String get rentalDetailTitle;
+
+  /// No description provided for @rentalClient.
+  ///
+  /// In es, this message translates to:
+  /// **'Cliente'**
+  String get rentalClient;
+
+  /// No description provided for @rentalClientRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un cliente'**
+  String get rentalClientRequired;
+
+  /// No description provided for @rentalResource.
+  ///
+  /// In es, this message translates to:
+  /// **'Recurso'**
+  String get rentalResource;
+
+  /// No description provided for @rentalResourceRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un recurso'**
+  String get rentalResourceRequired;
+
+  /// No description provided for @rentalNoResources.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero crea un recurso alquilable desde el botón de recursos.'**
+  String get rentalNoResources;
+
+  /// No description provided for @rentalStartAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde {date}'**
+  String rentalStartAt(String date);
+
+  /// No description provided for @rentalEndAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta {date}'**
+  String rentalEndAt(String date);
+
+  /// No description provided for @rentalInvalidRange.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha de fin debe ser posterior al inicio.'**
+  String get rentalInvalidRange;
+
+  /// No description provided for @rentalTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Total'**
+  String get rentalTotal;
+
+  /// No description provided for @rentalNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get rentalNotes;
+
+  /// No description provided for @rentalShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir alquiler'**
+  String get rentalShare;
+
+  /// No description provided for @rentalShareHeading.
+  ///
+  /// In es, this message translates to:
+  /// **'Alquiler'**
+  String get rentalShareHeading;
+
+  /// No description provided for @rentalPublicLinkHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta los detalles de tu alquiler aquí:'**
+  String get rentalPublicLinkHint;
+
+  /// No description provided for @rentalMarkConfirmed.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmar alquiler'**
+  String get rentalMarkConfirmed;
+
+  /// No description provided for @rentalMarkDelivered.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar entregado'**
+  String get rentalMarkDelivered;
+
+  /// No description provided for @rentalMarkReturned.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar devuelto'**
+  String get rentalMarkReturned;
+
+  /// No description provided for @rentalCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar alquiler'**
+  String get rentalCancel;
+
+  /// No description provided for @rentalChangeStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar estado'**
+  String get rentalChangeStatus;
+
+  /// No description provided for @rentalConfirmStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Confirmas la acción «{action}»?'**
+  String rentalConfirmStatus(String action);
+
+  /// No description provided for @rentalUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado del alquiler actualizado.'**
+  String get rentalUpdated;
+
+  /// No description provided for @rentalStatusPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente'**
+  String get rentalStatusPending;
+
+  /// No description provided for @rentalStatusConfirmed.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmado'**
+  String get rentalStatusConfirmed;
+
+  /// No description provided for @rentalStatusDelivered.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregado'**
+  String get rentalStatusDelivered;
+
+  /// No description provided for @rentalStatusReturned.
+  ///
+  /// In es, this message translates to:
+  /// **'Devuelto'**
+  String get rentalStatusReturned;
+
+  /// No description provided for @rentalStatusCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelado'**
+  String get rentalStatusCancelled;
+
+  /// No description provided for @rentalResourcesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Recursos alquilables'**
+  String get rentalResourcesTitle;
+
+  /// No description provided for @rentalResourcesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has creado recursos.'**
+  String get rentalResourcesEmpty;
+
+  /// No description provided for @rentalResourceNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo recurso'**
+  String get rentalResourceNew;
+
+  /// No description provided for @rentalResourceEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar recurso'**
+  String get rentalResourceEditTitle;
+
+  /// No description provided for @rentalResourceName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del recurso'**
+  String get rentalResourceName;
+
+  /// No description provided for @rentalResourceDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción (opcional)'**
+  String get rentalResourceDescription;
+
+  /// No description provided for @rentalResourcePrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio'**
+  String get rentalResourcePrice;
+
+  /// No description provided for @rentalResourceDeactivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivar recurso'**
+  String get rentalResourceDeactivate;
+
+  /// No description provided for @rentalResourceDeactivateConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desactivar este recurso? Los alquileres registrados se conservan.'**
+  String get rentalResourceDeactivateConfirm;
+
+  /// No description provided for @rentalResourceDeactivated.
+  ///
+  /// In es, this message translates to:
+  /// **'Recurso desactivado.'**
+  String get rentalResourceDeactivated;
+
+  /// No description provided for @classesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Clases grupales'**
+  String get classesTitle;
+
+  /// No description provided for @classesSettingsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Clases, cupos e inscripciones'**
+  String get classesSettingsHint;
+
+  /// No description provided for @classModuleDisabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa Clases grupales en las funciones del negocio para comenzar.'**
+  String get classModuleDisabled;
+
+  /// No description provided for @classesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has programado clases.'**
+  String get classesEmpty;
+
+  /// No description provided for @classNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva clase'**
+  String get classNew;
+
+  /// No description provided for @classEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar clase'**
+  String get classEditTitle;
+
+  /// No description provided for @classDetailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalle de la clase'**
+  String get classDetailTitle;
+
+  /// No description provided for @className.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la clase'**
+  String get className;
+
+  /// No description provided for @classDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción (opcional)'**
+  String get classDescription;
+
+  /// No description provided for @classInstructor.
+  ///
+  /// In es, this message translates to:
+  /// **'Instructor'**
+  String get classInstructor;
+
+  /// No description provided for @classStartAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio: {date}'**
+  String classStartAt(String date);
+
+  /// No description provided for @classEndAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Fin: {date}'**
+  String classEndAt(String date);
+
+  /// No description provided for @classCapacity.
+  ///
+  /// In es, this message translates to:
+  /// **'Cupo'**
+  String get classCapacity;
+
+  /// No description provided for @classCapacityHint.
+  ///
+  /// In es, this message translates to:
+  /// **'{enrolled} de {capacity} inscritos'**
+  String classCapacityHint(int enrolled, int capacity);
+
+  /// No description provided for @classPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio'**
+  String get classPrice;
+
+  /// No description provided for @classCapacityInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'El cupo debe ser al menos 1'**
+  String get classCapacityInvalid;
+
+  /// No description provided for @classInvalidRange.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha de fin debe ser posterior al inicio.'**
+  String get classInvalidRange;
+
+  /// No description provided for @classDeactivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivar clase'**
+  String get classDeactivate;
+
+  /// No description provided for @classDeactivateConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desactivar esta clase? Las inscripciones registradas se conservan.'**
+  String get classDeactivateConfirm;
+
+  /// No description provided for @classDeactivated.
+  ///
+  /// In es, this message translates to:
+  /// **'Clase desactivada.'**
+  String get classDeactivated;
+
+  /// No description provided for @classEnroll.
+  ///
+  /// In es, this message translates to:
+  /// **'Inscribir cliente'**
+  String get classEnroll;
+
+  /// No description provided for @classEnrollmentClient.
+  ///
+  /// In es, this message translates to:
+  /// **'Cliente'**
+  String get classEnrollmentClient;
+
+  /// No description provided for @classEnrollmentClientRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Selecciona un cliente'**
+  String get classEnrollmentClientRequired;
+
+  /// No description provided for @classEnrollmentsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Inscripciones'**
+  String get classEnrollmentsTitle;
+
+  /// No description provided for @classEnrollmentsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay clientes inscritos.'**
+  String get classEnrollmentsEmpty;
+
+  /// No description provided for @classEnrollmentMarkAttended.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar asistió'**
+  String get classEnrollmentMarkAttended;
+
+  /// No description provided for @classEnrollmentCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar inscripción'**
+  String get classEnrollmentCancel;
+
+  /// No description provided for @classEnrollmentCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Inscripción cancelada.'**
+  String get classEnrollmentCancelled;
+
+  /// No description provided for @classEnrollmentAttended.
+  ///
+  /// In es, this message translates to:
+  /// **'Asistencia registrada.'**
+  String get classEnrollmentAttended;
+
+  /// No description provided for @classEnrollmentShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir inscripción'**
+  String get classEnrollmentShare;
+
+  /// No description provided for @classEnrollmentShareHeading.
+  ///
+  /// In es, this message translates to:
+  /// **'Inscripción a clase'**
+  String get classEnrollmentShareHeading;
+
+  /// No description provided for @classEnrollmentPublicLinkHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta los detalles de tu clase aquí:'**
+  String get classEnrollmentPublicLinkHint;
+
+  /// No description provided for @classEnrollmentStatusInscribed.
+  ///
+  /// In es, this message translates to:
+  /// **'Inscrita'**
+  String get classEnrollmentStatusInscribed;
+
+  /// No description provided for @classEnrollmentStatusAttended.
+  ///
+  /// In es, this message translates to:
+  /// **'Asistió'**
+  String get classEnrollmentStatusAttended;
+
+  /// No description provided for @classEnrollmentStatusCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelada'**
+  String get classEnrollmentStatusCancelled;
+
+  /// No description provided for @classEnrollmentConfirmAction.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Confirmas la acción «{action}»?'**
+  String classEnrollmentConfirmAction(String action);
 
   /// No description provided for @settingsPrivacy.
   ///
