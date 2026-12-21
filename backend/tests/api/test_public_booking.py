@@ -261,6 +261,59 @@ def test_reserva_reutiliza_el_cliente_del_mismo_telefono(
     assert total == 1
 
 
+def test_reserva_reutiliza_el_cliente_aunque_cambie_el_prefijo_del_pais(
+    client: TestClient, seeded: str
+) -> None:
+    _enable(seeded)
+    with psycopg.connect(seeded, autocommit=True) as conn:
+        conn.execute(
+            """
+            insert into public.clients (business_id, full_name, phone)
+            values (%s, 'Cliente Local', '77771234')
+            """,
+            (BUSINESS_ID,),
+        )
+
+    # Cliente Uno está guardado con 505 y se reserva con el número local;
+    # Cliente Local está guardado sin prefijo y se reserva con 505.
+    local = client.post(
+        f"{BASE}/appointments",
+        json=_booking_payload(hour=9, phone="8888 0000"),
+    )
+    full = client.post(
+        f"{BASE}/appointments",
+        json=_booking_payload(hour=10, phone="505 7777 1234"),
+    )
+
+    assert local.status_code == 201, local.text
+    assert full.status_code == 201, full.text
+
+    with psycopg.connect(seeded) as conn:
+        names = {
+            token: conn.execute(
+                """
+                select c.full_name
+                from public.appointments a
+                join public.clients c on c.id = a.client_id
+                where a.public_token = %s
+                """,
+                (token,),
+            ).fetchone()[0]
+            for token in (local.json()["token"], full.json()["token"])
+        }
+        repeated = conn.execute(
+            """
+            select count(*) from public.clients
+            where business_id = %s and full_name = %s
+            """,
+            (BUSINESS_ID, "Cliente Local"),
+        ).fetchone()[0]
+
+    assert names[local.json()["token"]] == "Cliente Uno"
+    assert names[full.json()["token"]] == "Cliente Local"
+    assert repeated == 1
+
+
 def test_un_horario_ocupado_se_rechaza(
     client: TestClient, seeded: str
 ) -> None:

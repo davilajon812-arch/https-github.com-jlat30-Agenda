@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 from fastapi import HTTPException, status
 from psycopg import Connection
 
+from app.core.countries import dial_code
 from app.core.timeutils import day_bounds_utc, get_timezone
 from app.schemas.public import PublicBookingCreate
 from app.services.availability import compute_availability
@@ -160,8 +161,30 @@ def _normalize_phone(phone: str) -> str:
     return "".join(char for char in phone if char.isdigit())
 
 
+def _phone_variants(phone: str, country_code: str | None) -> list[str]:
+    """Teléfono tal cual y con el prefijo del país cambiado.
+
+    El cliente escribe su número local (8888 1234) o completo (505 8888 1234)
+    y en la agenda hay clientes guardados de las dos formas; para reconocerlos
+    como la misma persona se buscan ambas variantes.
+    """
+    digits = _normalize_phone(phone)
+    variants = [digits]
+    prefix = dial_code(country_code)
+    if prefix:
+        if digits.startswith(prefix) and len(digits) > len(prefix):
+            variants.append(digits[len(prefix) :])
+        else:
+            variants.append(prefix + digits)
+    return variants
+
+
 def _upsert_client(
-    conn: Connection[Any], business_id: str, name: str, phone: str
+    conn: Connection[Any],
+    business_id: str,
+    name: str,
+    phone: str,
+    country_code: str | None = None,
 ) -> str:
     """Reutiliza el cliente si el teléfono ya existe en el negocio."""
     digits = _normalize_phone(phone)
@@ -171,11 +194,11 @@ def _upsert_client(
             select id
             from public.clients
             where business_id = %s
-              and regexp_replace(phone, '[^0-9]', '', 'g') = %s
+              and regexp_replace(phone, '[^0-9]', '', 'g') = any(%s::text[])
             order by created_at
             limit 1
             """,
-            (business_id, digits),
+            (business_id, _phone_variants(phone, country_code)),
         )
     ).fetchone()
     if row is not None:
@@ -392,7 +415,11 @@ def book(
     )
 
     client_id = _upsert_client(
-        conn, business_id, payload.client_name, payload.client_phone
+        conn,
+        business_id,
+        payload.client_name,
+        payload.client_phone,
+        business.get("country_code"),
     )
     _ensure_not_repeating(
         conn, business_id, client_id, timezone_name, starts_at

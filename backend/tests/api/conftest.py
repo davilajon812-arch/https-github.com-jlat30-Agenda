@@ -245,7 +245,8 @@ def _reset(postgres_uri: str) -> None:
         conn.execute(
             """
             update public.businesses
-            set address = null, public_booking_enabled = false
+            set address = null, public_booking_enabled = false,
+                country_code = 'NI'
             """
         )
         conn.execute(

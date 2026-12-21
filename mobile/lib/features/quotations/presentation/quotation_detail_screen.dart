@@ -16,9 +16,16 @@ import 'widgets/quotation_form_sheet.dart';
 
 /// Detalle, envío y seguimiento de una cotización.
 class QuotationDetailScreen extends ConsumerWidget {
-  const QuotationDetailScreen({required this.quotationId, super.key});
+  const QuotationDetailScreen({
+    required this.quotationId,
+    super.key,
+    this.share,
+  });
 
   final String quotationId;
+
+  /// Permite comprobar el contenido compartido en las pruebas.
+  final Future<void> Function(ShareParams params)? share;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -79,6 +86,7 @@ class QuotationDetailScreen extends ConsumerWidget {
             businessSlug: membership.business.slug,
             businessId: businessId,
             canManage: membership.role == 'owner' || membership.role == 'staff',
+            share: share,
           ),
         );
       },
@@ -93,6 +101,7 @@ class _QuotationDetail extends ConsumerWidget {
     required this.businessSlug,
     required this.businessId,
     required this.canManage,
+    this.share,
   });
 
   final Quotation quotation;
@@ -100,6 +109,7 @@ class _QuotationDetail extends ConsumerWidget {
   final String businessSlug;
   final String businessId;
   final bool canManage;
+  final Future<void> Function(ShareParams params)? share;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -326,10 +336,39 @@ class _QuotationDetail extends ConsumerWidget {
       if (link != null) ...['', l10n.quotationPublicLinkHint, link],
     ].join('\n');
 
+    // El cliente solo puede aceptar la cotización cuando está enviada, así que
+    // compartir un borrador lo marca como enviada antes de mandar el enlace.
+    if (canManage && quotation.status == 'borrador') {
+      try {
+        await ref
+            .read(agendaApiProvider)
+            .updateQuotationStatus(
+              businessId: businessId,
+              quotationId: quotation.id,
+              status: 'enviada',
+            );
+        ref.invalidate(
+          quotationProvider((businessId: businessId, id: quotation.id)),
+        );
+        ref.invalidate(quotationsProvider(businessId));
+      } catch (_) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.errorSave)));
+        }
+        return;
+      }
+    }
+
     try {
-      await SharePlus.instance.share(
-        ShareParams(subject: quotation.title, text: message),
-      );
+      final params = ShareParams(subject: quotation.title, text: message);
+      final share = this.share;
+      if (share != null) {
+        await share(params);
+      } else {
+        await SharePlus.instance.share(params);
+      }
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(
