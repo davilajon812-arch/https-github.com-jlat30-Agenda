@@ -50,7 +50,8 @@ Reglas comunes:
   `/classes`, `/classes/:id`.
 - Accesos en **Ajustes** para cada módulo y en **Mi negocio** para las funciones.
 - Al compartir una cotización, pedido, membresía, alquiler o inscripción se
-  incluye el enlace público del cliente.
+  incluye el enlace público del cliente. Si la cotización está en borrador, se
+  marca como enviada antes de compartir para que el cliente pueda responder.
 - Traducciones en español e inglés (`app_es.arb` y `app_en.arb`).
 
 ## 4. Cómo aplicar las migraciones en Supabase
